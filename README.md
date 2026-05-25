@@ -84,7 +84,7 @@ source .venv/bin/activate
 
 # 2. Copiar .env d'exemple i omplir credencials
 cp .env.example .env
-# Edita .env: DATABASE_URL=sqlite:///amcte.db
+# Edita .env: DATABASE_URL=sqlite:///amcte.db i SUPERADMIN_PASSWORD
 
 # 3. Crear admin per defecte (només la 1a vegada)
 python scripts/create_superadmin.py
@@ -97,7 +97,7 @@ python app.py
 ### Mode 2 — Docker complet (PostgreSQL)
 
 ```bash
-# 1. Omplir el .env amb credencials Meta/Mail (DATABASE_URL es sobreescriu)
+# 1. Omplir el .env amb credencials Meta/Mail i SUPERADMIN_PASSWORD (DATABASE_URL es sobreescriu)
 cp .env.example .env
 
 # 2. Arrencar tot (web + PostgreSQL)
@@ -126,14 +126,16 @@ Dins Docker: `docker exec cardiopaties_congenites-web-1 <comanda>`.
 
 ---
 
-## Credencials per defecte
+## Superadmin inicial
 
 | Camp | Valor |
 |---|---|
-| Usuari | `Miquel Dieguez` |
-| Contrasenya | `admin123` |
+| Usuari | Valor de `SUPERADMIN_USERNAME` (`Miquel Dieguez` per defecte) |
+| Email | Valor de `SUPERADMIN_EMAIL` (`miqueldieguez@iesebre.com` per defecte) |
+| Contrasenya | Valor de `SUPERADMIN_PASSWORD` al `.env` |
 
 > Login busca per **`username`**, no per email. 
+> La contrasenya no es guarda en clar: `scripts/create_superadmin.py` desa un hash segur a la base de dades.
 
 Crear admins addicionals des del panell: **Dashboard → Administradors → + Nou Admin**
 (validació mínima: 8 caràcters, una majúscula, un número).
