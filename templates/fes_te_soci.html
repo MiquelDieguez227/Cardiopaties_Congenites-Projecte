@@ -1,0 +1,468 @@
+{% extends 'base.html' %}
+{% block title %}Fes-te Soci · AMCTE - Associació Mima el Cor{% endblock %}
+{% block content %}
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Fes-te Soci/a</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px;">
+        La quota anual de soci és de <strong>30,00 €</strong>. El teu suport és vital per a l'associació
+        <strong>Mima el Cor</strong> i les famílies afectades a les Terres de l'Ebre.
+    </p>
+
+    <div class="card">
+        <form method="post" id="sociForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h3
+                style="margin-top:0; color: var(--primary); font-size: 1.25rem; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Dades personals
+            </h3>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Nom *</label>
+                    <input type="text" name="nom" required value="{{ form_data.get('nom', '') }}"
+                        placeholder="El teu nom">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Primer Cognom
+                        *</label>
+                    <input type="text" name="primer_cognom" required value="{{ form_data.get('primer_cognom', '') }}"
+                        placeholder="Primer cognom">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Segon Cognom
+                        *</label>
+                    <input type="text" name="segon_cognom" required value="{{ form_data.get('segon_cognom', '') }}"
+                        placeholder="Segon cognom">
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">NIF/DNI
+                        *</label>
+                    <input type="text" name="nif" id="nif" required value="{{ form_data.get('nif', '') }}"
+                        placeholder="12345678A" style="text-transform: uppercase;">
+                    <small id="dni_error" style="color: var(--primary); font-size: 0.75rem; display:none;">DNI/NIF no
+                        vàlid</small>
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Data Naixement
+                        *</label>
+                    <input type="date" name="data_naixement" required value="{{ form_data.get('data_naixement', '') }}">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Email *</label>
+                    <input type="email" name="email" required value="{{ form_data.get('email', '') }}"
+                        placeholder="hola@mimarelcor.com">
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                <div class="phone-input-group">
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Telèfon
+                        *</label>
+                    <div class="flex-container">
+                        <select name="prefix"
+                            style="padding: 0 8px; background: #f8fafc; color: #64748b; font-size: 0.9rem; border:none; border-right: 1px solid var(--border); height: 100%; border-radius: 0; width: auto; cursor: pointer; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
+                            <option value="+34" {{ 'selected' if form_data.get('prefix')=='+34' or not
+                                form_data.get('prefix') }}>🇪🇸 +34</option>
+                            <option value="+376" {{ 'selected' if form_data.get('prefix')=='+376' }}>🇦🇩 +376</option>
+                            <option value="+33" {{ 'selected' if form_data.get('prefix')=='+33' }}>🇫🇷 +33</option>
+                            <option value="+351" {{ 'selected' if form_data.get('prefix')=='+351' }}>🇵🇹 +351</option>
+                            <option value="+44" {{ 'selected' if form_data.get('prefix')=='+44' }}>🇬🇧 +44</option>
+                        </select>
+                        <input type="tel" name="telefon" required value="{{ form_data.get('telefon', '') }}"
+                            placeholder="612 345 678"
+                            style="border:none; width: 100%; border-radius: 0; box-shadow: none; height: 100%;">
+                    </div>
+                </div>
+                <div>
+                    <label
+                        style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Professió</label>
+                    <input type="text" name="professio" value="{{ form_data.get('professio', '') }}"
+                        placeholder="A que et dediques">
+                </div>
+            </div>
+
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Adreça de residència
+            </h3>
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Adreça completa
+                    *</label>
+                <input type="text" name="adreca" required value="{{ form_data.get('adreca', '') }}"
+                    placeholder="Carrer, número, pis, porta...">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Adreça 2
+                    (opcional)</label>
+                <input type="text" name="adreca2" value="{{ form_data.get('adreca2', '') }}"
+                    placeholder="Escala, bloc... (si cal)">
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Municipi
+                        *</label>
+                    <input type="text" name="municipi" required value="{{ form_data.get('municipi', '') }}"
+                        placeholder="Ex: Roquetes">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">CP *</label>
+                    <input type="text" name="codi_postal" required value="{{ form_data.get('codi_postal', '') }}"
+                        placeholder="Ex: 43681">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Província
+                        *</label>
+                    <input type="text" name="provincia" required value="{{ form_data.get('provincia', '') }}"
+                        placeholder="Ex: Tarragona">
+                </div>
+                <div>
+                    <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">País *</label>
+                    <select name="pais" required>
+                        <option value="Espanya" {{ 'selected' if form_data.get('pais')=='Espanya' or not
+                            form_data.get('pais') }}>Espanya</option>
+                        <option value="Andorra" {{ 'selected' if form_data.get('pais')=='Andorra' }}>Andorra</option>
+                        <option value="França" {{ 'selected' if form_data.get('pais')=='França' }}>França</option>
+                        <option value="Altre" {{ 'selected' if form_data.get('pais')=='Altre' }}>Altre</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-bottom: 5px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Quota anual (seleccionar quota anual)
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Seleccionar la forma escollida
+            </p>
+
+            <div style="margin-bottom: 40px;">
+                <h4 style="font-size: 1rem; margin-bottom: 15px; color: #475569;">Aplicació *</h4>
+                <label
+                    style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 1.05rem;">
+                    <input type="radio" name="tipus_quota" value="30" required {{ 'checked' if
+                        form_data.get('tipus_quota', '30' )=='30' else '' }}
+                        onchange="document.getElementById('altra_quota_box').style.display='none'; document.getElementById('altra_quota').removeAttribute('required');"
+                        style="transform: scale(1.2);">
+                    <span>30 Euros (quota mínima anual)</span>
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; font-size: 1.05rem;">
+                    <input type="radio" name="tipus_quota" value="altra" {{ 'checked' if
+                        form_data.get('tipus_quota')=='altra' else '' }}
+                        onchange="document.getElementById('altra_quota_box').style.display='block'; document.getElementById('altra_quota').setAttribute('required', '');"
+                        style="transform: scale(1.2);">
+                    <span>Altra quantitat (superior a la quota mínima)</span>
+                </label>
+
+                <div id="altra_quota_box" {% if form_data.get('tipus_quota')=='altra'
+                    %}style="margin-top: 15px; margin-left: 28px; display: block;" {% else
+                    %}style="margin-top: 15px; margin-left: 28px; display: none;" {% endif %}>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="number" id="altra_quota" name="altra_quota" min="30.01" step="0.01"
+                            value="{{ form_data.get('altra_quota', '') }}" placeholder="Ex: 50.00"
+                            style="width: 150px; height: 45px;">
+                        <span style="font-weight: bold; color: var(--text-muted); font-size: 1.2rem;">€</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-bottom: 5px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Forma de pagament
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Seleccionar la forma escollida
+            </p>
+
+            <div
+                style="margin-bottom: 30px; background: #fffde7; padding: 25px; border-radius: 8px; border: 1px solid #fef08a;">
+                <h4
+                    style="font-size: 1rem; margin-bottom: 20px; color: #b45309; border-bottom: 1px dotted #fef08a; padding-bottom: 10px;">
+                    Mètode de pagament *</h4>
+
+                <label style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; cursor: pointer;">
+                    <input type="radio" name="tipus_pagament" value="transferencia" required {{ 'checked' if
+                        form_data.get('tipus_pagament')=='transferencia' else '' }}
+                        style="margin-top: 5px; transform: scale(1.2);">
+                    <span style="line-height: 1.5; font-size: 1.05rem;">Transferència bancària (si us plau envieu-nos
+                        una còpia del comprovant que us donarà el banc a <strong>info@amcte.cat</strong>). <br><strong
+                            style="color: var(--text); font-family: monospace; font-size: 1.1rem;">CAIXABANK: ES08 2100
+                            0988 3413 0003 7166</strong></span>
+                </label>
+
+                <label style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; cursor: pointer;">
+                    <input type="radio" name="tipus_pagament" value="domiciliacio" {{ 'checked' if
+                        form_data.get('tipus_pagament')=='domiciliacio' else '' }}
+                        style="margin-top: 5px; transform: scale(1.2);">
+                    <span style="line-height: 1.5; font-size: 1.05rem;">Domiciliació bancària (si tries aquesta forma
+                        ens facilitaràs els tràmits administratius, moltes gràcies)</span>
+                </label>
+
+
+                <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                    <input type="radio" name="tipus_pagament" value="paypal" {{ 'checked' if
+                        form_data.get('tipus_pagament')=='paypal' else '' }}
+                        style="margin-top: 5px; transform: scale(1.2);">
+                    <span style="line-height: 1.5; font-size: 1.05rem;">Realitzar el pagament pel servei de PayPal.
+                        També podràs crear un perfil de pagament automàtic:<br><a
+                            href="https://www.paypal.com/paypalme/amcte" target="_blank"
+                            style="color: var(--primary); text-decoration: underline;">https://www.paypal.com/paypalme/amcte</a></span>
+                </label>
+            </div>
+
+            <style>
+                .payment-label:has(input:checked) {
+                    border-color: var(--primary) !important;
+                    background: #fff5f5;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.1);
+                }
+
+                .payment-label:has(input:checked) div {
+                    color: var(--primary) !important;
+                }
+
+                .payment-label:hover:not(:has(input:checked)) {
+                    border-color: #ccc;
+                    background: #fafafa;
+                }
+
+                .phone-input-group .flex-container {
+                    display: flex;
+                    align-items: center;
+                    background: white;
+                    border: 1.5px solid var(--input-border) !important;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    transition: all 0.2s;
+                    height: 48px;
+                    box-sizing: border-box;
+                }
+
+                .phone-input-group .flex-container:focus-within {
+                    border-color: var(--primary) !important;
+                    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+                }
+
+                .phone-input-group .flex-container input,
+                .phone-input-group .flex-container select {
+                    border: none !important;
+                    border-radius: 0 !important;
+                    box-shadow: none !important;
+                    background: transparent;
+                }
+
+                /* Ensure consistent input heights and padding */
+                input[type="text"],
+                input[type="email"],
+                input[type="tel"],
+                input[type="date"],
+                select {
+                    height: 48px;
+                    padding: 12px 16px;
+                    font-size: 1rem;
+                    line-height: 1.5;
+                    border: 1.5px solid var(--border);
+                    border-radius: 8px;
+                    background-color: white;
+                    box-sizing: border-box;
+                    transition: border-color 0.2s, box-shadow 0.2s;
+                    outline: none;
+                }
+
+                input:focus,
+                select:focus {
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+                }
+
+                /* Make empty date input look like a placeholder */
+                input[type="date"]:invalid {
+                    color: #9ca3af;
+                }
+
+                input[type="date"]:valid,
+                input[type="date"]:focus {
+                    color: var(--text);
+                }
+            </style>
+
+            <div id="iban_box" style="margin-bottom: 30px; display: none;">
+                <h4 style="margin-bottom: 15px; border-bottom: 1px dotted #ccc; padding-bottom: 10px; color: #475569;">
+                    Dades bancàries per a la domiciliació (<span style="color: var(--primary);">*</span>)</h4>
+
+                <div
+                    style="display: grid; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(150px, 1fr); gap: 20px; margin-bottom: 15px;">
+                    <div>
+                        <label
+                            style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:4px; color: #475569;">IBAN
+                            <span style="color: var(--primary);">*</span></label>
+                        <div style="display: flex; align-items: center;">
+                            <span
+                                style="border: 1.5px solid var(--border); border-right: none; padding: 12px 10px; background: #f8fafc; border-radius: 8px 0 0 8px; font-weight: 600; color: #64748b; height: 48px; box-sizing: border-box;">ES</span>
+                            <input type="text" name="iban_control" maxlength="2"
+                                value="{{ form_data.get('iban_control', '') }}" placeholder="00"
+                                style="border-radius: 0 8px 8px 0; width: 100%; border-left: 1.5px solid #ccc; text-align: center;">
+                        </div>
+                        <small style="color: #64748b; font-size: 0.75rem; display:block; margin-top:4px;">Introduïu 2
+                            caràcters.</small>
+                    </div>
+
+                    <div>
+                        <label
+                            style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:4px; color: #475569;">ENTITAT
+                            <span style="color: var(--primary);">*</span></label>
+                        <input type="text" name="iban_entitat" maxlength="4"
+                            value="{{ form_data.get('iban_entitat', '') }}" placeholder="0000"
+                            style="width: 100%; text-align: center;">
+                        <small style="color: #64748b; font-size: 0.75rem; display:block; margin-top:4px;">Introduïu 4
+                            dígits.</small>
+                    </div>
+
+                    <div>
+                        <label
+                            style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:4px; color: #475569;">SUCURSAL
+                            <span style="color: var(--primary);">*</span></label>
+                        <input type="text" name="iban_sucursal" maxlength="4"
+                            value="{{ form_data.get('iban_sucursal', '') }}" placeholder="0000"
+                            style="width: 100%; text-align: center;">
+                        <small style="color: #64748b; font-size: 0.75rem; display:block; margin-top:4px;">Introduïu 4
+                            dígits.</small>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 120px 1fr; gap: 20px;">
+                    <div>
+                        <label
+                            style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:4px; color: #475569;">D.C.
+                            <span style="color: var(--primary);">*</span></label>
+                        <input type="text" name="iban_dc" maxlength="2" value="{{ form_data.get('iban_dc', '') }}"
+                            placeholder="00" style="width: 100%; text-align: center;">
+                        <small style="color: #64748b; font-size: 0.75rem; display:block; margin-top:4px;">Introduïu 2
+                            dígits.</small>
+                    </div>
+
+                    <div>
+                        <label
+                            style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:4px; color: #475569;">Nº
+                            DE COMPTE <span style="color: var(--primary);">*</span></label>
+                        <input type="text" name="iban_compte" maxlength="10"
+                            value="{{ form_data.get('iban_compte', '') }}" placeholder="0000 0000 00"
+                            style="width: 100%; letter-spacing: 2px;">
+                        <small style="color: #64748b; font-size: 0.75rem; display:block; margin-top:4px;">Introduïu 10
+                            dígits.</small>
+                    </div>
+                </div>
+                <p style="margin: 15px 0 0; font-size: 0.85rem; color: #64748b; text-align: right;">La quota es
+                    carregarà anualment de forma automàtica.</p>
+            </div>
+
+            <script>
+                const ibanFields = ['iban_control', 'iban_entitat', 'iban_sucursal', 'iban_dc', 'iban_compte'];
+
+                function handleIbanBox() {
+                    const currentPayment = document.querySelector('input[name="tipus_pagament"]:checked');
+                    const ibanBox = document.getElementById('iban_box');
+                    if (currentPayment && currentPayment.value === 'domiciliacio') {
+                        ibanBox.style.display = 'block';
+                        ibanFields.forEach(f => document.querySelector(`input[name="${f}"]`).setAttribute('required', ''));
+                    } else {
+                        ibanBox.style.display = 'none';
+                        ibanFields.forEach(f => document.querySelector(`input[name="${f}"]`).removeAttribute('required'));
+                    }
+                }
+
+                // Initial IBAN box state
+                handleIbanBox();
+
+                // Toggle IBAN box
+                document.querySelectorAll('input[name="tipus_pagament"]').forEach(r => {
+                    r.addEventListener('change', handleIbanBox);
+                });
+
+                // DNI Validation
+                function isValidDNI(dni) {
+                    const mapping = "TRWAGMYFPDXBNJZSQVHLCKE";
+                    const regex = /^[0-9]{8}[A-Z]$/i;
+                    if (!regex.test(dni)) return false;
+                    const num = parseInt(dni.substring(0, 8));
+                    const letter = dni.charAt(8).toUpperCase();
+                    return mapping[num % 23] === letter;
+                }
+
+                const nifInput = document.getElementById('nif');
+                const dniError = document.getElementById('dni_error');
+
+                nifInput.addEventListener('blur', () => {
+                    if (nifInput.value && !isValidDNI(nifInput.value)) {
+                        dniError.style.display = 'block';
+                        nifInput.style.borderColor = 'var(--primary)';
+                    } else {
+                        dniError.style.display = 'none';
+                        nifInput.style.borderColor = '';
+                    }
+                });
+
+                // Form validation on submit
+                document.getElementById('sociForm').addEventListener('submit', (e) => {
+                    const paymentSelected = document.querySelector('input[name="tipus_pagament"]:checked');
+                    if (!paymentSelected) {
+                        e.preventDefault();
+                        alert('Si us plau, selecciona un mètode de pagament.');
+                        return;
+                    }
+
+                    if (!isValidDNI(nifInput.value)) {
+                        e.preventDefault();
+                        alert('El NIF/DNI introduït no és vàlid.');
+                        nifInput.focus();
+                        return;
+                    }
+                });
+            </script>
+
+            <button type="submit" class="btn"
+                style="width: 100%; padding: 16px; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.25);">
+                Completar registre i procedir al pagament
+            </button>
+        </form>
+    </div>
+
+    <!-- Secció per a socis que volen donar-se de baixa -->
+    <div id="baixa" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border);">
+        <h2 style="font-size: 1.8rem; margin-bottom: 12px;">Ja ets soci/a?</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            Si desitges donar-te de baixa, introdueix el teu NIF i email per rebre l'enllaç de confirmació.
+        </p>
+
+        <div class="card" style="background: #f8fafc; border: 2px dashed #cbd5e1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); padding: 30px; border-radius: 12px;">
+            <h3 style="margin-top:0; font-size: 1.2rem; margin-bottom: 20px;">Sol·licitar baixa de soci</h3>
+            <form action="{{ url_for('public.baixa_soci_solicitud') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">NIF/NIE
+                            *</label>
+                        <input type="text" name="nif" required placeholder="12345678A"
+                            style="text-transform: uppercase;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem;">Email de
+                            registre *</label>
+                        <input type="email" name="email" required placeholder="el@teu.email">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: auto;">
+                    Enviar
+                </button>
+            </form>
+            <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 15px; margin-bottom: 0;">
+                ℹ️ Si les dades coincideixen amb el teu registre, rebràs el correu en pocs minuts.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

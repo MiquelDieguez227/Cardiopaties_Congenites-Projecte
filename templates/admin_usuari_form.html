@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Nou Administrador · Admin{% endblock %}
+{% block body_class %}admin-layout{% endblock %}
+{% block main_class %}admin-layout-main{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem; color:#333; }
+    .form-input {
+        width:100%; padding:10px 12px; box-sizing:border-box;
+        border:1px solid #ddd; border-radius:8px; font-size:0.95rem;
+        font-family:inherit; transition:border-color 0.2s, box-shadow 0.2s; background:white;
+    }
+    .form-input:focus { outline:none; border-color:#d32f2f; box-shadow:0 0 0 3px rgba(211,47,47,0.1); }
+    .req-list { font-size:0.82rem; color:#64748b; margin-top:6px; padding-left:18px; }
+    .req-list li { margin-bottom:2px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+    <a href="{{ url_for('admin.dashboard') }}#admins" style="color:#aaa;text-decoration:none;font-size:0.85rem;">
+        ← Tornar al panell
+    </a>
+    <span style="color:#ddd;">|</span>
+    <h1 style="margin:0;font-size:1.5rem;">👤 Nou Administrador</h1>
+</div>
+
+<div style="background:white;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,0.08);padding:32px 36px;max-width:520px;">
+
+    {% if error %}
+    <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:14px 18px;margin-bottom:24px;color:#dc2626;font-size:0.9rem;">
+        ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:14px 18px;margin-bottom:24px;color:#166534;font-size:0.9rem;">
+        ✅ {{ msg }}
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="username">Nom d'usuari</label>
+            <input class="form-input" type="text" id="username" name="username"
+                   value="{{ request.form.get('username', '') }}" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Correu electrònic</label>
+            <input class="form-input" type="email" id="email" name="email"
+                   value="{{ request.form.get('email', '') }}" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contrasenya</label>
+            <input class="form-input" type="password" id="password" name="password" required autocomplete="new-password">
+            <ul class="req-list">
+                <li>Mínim 8 caràcters</li>
+                <li>Almenys una lletra majúscula</li>
+                <li>Almenys un número</li>
+            </ul>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:28px;">
+            <button type="submit" class="btn">Crear administrador</button>
+            <a href="{{ url_for('admin.dashboard') }}#admins" class="btn btn-secondary">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

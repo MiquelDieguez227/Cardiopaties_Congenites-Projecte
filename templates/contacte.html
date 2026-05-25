@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% block title %}Contacte · AMCTE - Associació Mima el Cor{% endblock %}
+{% block content %}
+
+<style>
+    .contact-hero {
+        text-align: center;
+        padding: 40px 20px 60px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .contact-title {
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        color: var(--text);
+        letter-spacing: -0.02em;
+    }
+
+    .contact-desc {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto 60px;
+    }
+
+    .contact-info-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        border: 1px solid #94a3b8; /* Darker border for better visibility */
+        height: fit-content;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .contact-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-icon {
+        width: 48px;
+        height: 48px;
+        background: #fef2f2;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+        border: 1px solid #fee2e2;
+    }
+
+    .contact-details h4 {
+        margin: 0 0 6px 0;
+        font-size: 1.1rem;
+        color: var(--text);
+    }
+
+    .contact-details p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .contact-details a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .contact-details a:hover {
+        text-decoration: underline;
+    }
+
+    .contact-form-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        border: 1px solid #94a3b8; /* Darker border for better visibility */
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        color: #475569;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #cbd5e1; /* Darker and thicker border for better contrast */
+        border-radius: 10px;
+        font-size: 1rem;
+        background: #f8fafc;
+        transition: all 0.2s;
+        box-sizing: border-box;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        outline: none;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(211, 47, 47, 0.25);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(211, 47, 47, 0.35);
+        filter: brightness(0.95);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-hero {
+            padding: 20px 20px 40px;
+        }
+
+        .contact-title {
+            font-size: 2.2rem;
+        }
+
+        .contact-form-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="contact-hero">
+    <h1 class="contact-title">Contacta amb nosaltres</h1>
+    <p class="contact-desc">
+        Tens algun dubte, ens vols fer arribar algun comprovant, o simplement vols parlar amb nosaltres?
+        Som aquí per ajudar-te i agraïm la teva implicació!
+    </p>
+</div>
+
+<div class="contact-grid">
+    <!-- Contact Info Panel -->
+    <div class="contact-info-card">
+        <h3 style="margin-top:0; margin-bottom: 30px; font-size: 1.4rem;">On trobar-nos</h3>
+
+        <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details">
+                <h4>Adreça postal</h4>
+                <p>Associació Mima el Cor<br>Terres de l'Ebre, 43500<br>Catalunya</p>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details">
+                <h4>Correu electrònic</h4>
+                <p>Envia'ns el teu comprovant o dubte a:</p>
+                <a href="mailto:info@amcte.cat">info@amcte.cat</a>
+            </div>
+        </div>
+
+        <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details">
+                <h4>Telèfon</h4>
+                <p>De dl. a dv. de 9h a 14h:</p>
+                <a href="tel:+34977112233">+34 977 11 22 33</a>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Contact Form Panel -->
+    <div class="contact-form-card">
+        <h3 style="margin-top:0; margin-bottom: 25px; font-size: 1.4rem;">Envia'ns un missatge</h3>
+
+        <form action="{{ url_for('public.contacte') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label class="form-label">Nom complet *</label>
+                    <input type="text" name="nom" class="form-control" required value="{{ form_data.get('nom', '') }}"
+                        placeholder="Aina Garcia">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correu electrònic *</label>
+                    <input type="email" name="email" class="form-control" required
+                        value="{{ form_data.get('email', '') }}" placeholder="aina@exemple.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Assumpte</label>
+                <input type="text" name="assumpte" class="form-control" value="{{ form_data.get('assumpte', '') }}"
+                    placeholder="Comprovant de transferència, Dubtes...">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Missatge *</label>
+                <textarea name="missatge" class="form-control" required
+                    placeholder="Escriu el teu missatge aquí...">{{ form_data.get('missatge', '') }}</textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Missatge</button>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #94a3b8; text-align: center;">
+                Ens comprometem a respondre en un termini de 24-48 hores hàbils. Rebràs una còpia d'aquest missatge al
+                teu correu.
+            </p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

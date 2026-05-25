@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ noticia.titol }} - AMCTE{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ noticia.titol }}">
+<meta property="og:description" content="{{ (noticia.contingut | striptags)[:200] }}">
+{% if noticia.imatge_url %}
+<meta property="og:image" content="{{ noticia.imatge_url if noticia.imatge_url.startswith('http') else url_for('static', filename=noticia.imatge_url.replace('/static/', ''), _external=True) }}">
+{% else %}
+<meta property="og:image" content="{{ url_for('static', filename='img/logo_amcte.jpg', _external=True) }}">
+{% endif %}
+<meta property="og:url" content="{{ url_for('public.veure_noticia', id=noticia.id, _external=True) }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AMCTE">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<style>
+    .noticia-contingut { font-size:1.15rem; line-height:1.8; color:#334155; }
+    .noticia-contingut p { margin:0 0 1em; }
+    .noticia-contingut h1,.noticia-contingut h2,.noticia-contingut h3 { margin:0.8em 0 0.4em; font-weight:700; }
+    .noticia-contingut ul,.noticia-contingut ol { padding-left:1.5em; margin:0 0 1em; }
+    .noticia-contingut a { color:var(--primary); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto;">
+    <div class="card" style="padding: 50px 60px;">
+        <h1 style="font-size: 2.8rem; line-height: 1.1; margin-bottom: 15px; color: var(--text);">{{ noticia.titol }}</h1>
+        
+        <div class="meta" style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; flex-wrap: wrap;">
+            <span style="color: var(--text-muted); font-size:0.95rem;">{{ noticia.data_publicacio.strftime('%d/%m/%Y · %H:%M') if noticia.data_publicacio else '' }}</span>
+            {% if noticia.categories %}
+            <span style="color: var(--text-muted);">·</span>
+            {% for cat in noticia.categories %}
+            <span style="display:inline-block; padding:3px 11px; border-radius:14px; font-size:0.78rem; font-weight:600; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;">{{ cat.nom }}</span>
+            {% endfor %}
+            {% endif %}
+            {% if session.get('user_id') %}
+            <span style="color: var(--text-muted);">·</span>
+            <span style="background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">
+                👁 {{ visites }} {{ 'vista' if visites == 1 else 'vistes' }}
+            </span>
+            {% endif %}
+        </div>
+
+        {% if noticia.imatge_url %}
+        <div style="margin: 30px 0;">
+            <img src="{{ noticia.imatge_url }}" alt="{{ noticia.titol }}" loading="lazy"
+                style="display: block; max-width: 100%; max-height: 700px; width: auto; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+        {% endif %}
+
+        <div class="noticia-contingut ql-editor" style="padding:0;">{{ noticia.contingut | safe }}</div>
+
+        {% if noticia.enllac_extern %}
+        <div style="margin-top: 40px; padding: 20px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <p style="margin: 0 0 10px; font-weight: 700; color: var(--text);">🔗 Més informació i recursos:</p>
+            <a href="{{ noticia.enllac_extern }}" target="_blank" style="color: var(--primary); font-weight: 600; word-break: break-all;">
+                {{ noticia.enllac_extern }}
+            </a>
+        </div>
+        {% endif %}
+
+        {% if instagram_link and instagram_link.permalink %}
+        <div style="margin-top: 24px; padding: 18px 20px; background: #fff8f8; border-radius: 12px; border: 1px solid #fde8e8; display:flex; align-items:center; gap:14px;">
+            <i class="fab fa-instagram" style="font-size:1.8rem; background:linear-gradient(135deg,#f09433,#bc1888); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"></i>
+            <div>
+                <p style="margin:0 0 3px; font-weight:700; color:var(--text); font-size:0.9rem;">Aquesta notícia també és a Instagram</p>
+                <a href="{{ instagram_link.permalink }}" target="_blank" style="color:var(--primary); font-size:0.88rem; font-weight:600; text-decoration:none;">
+                    Veure la publicació a @mimarelcor_te →
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <a href="{{ url_for('public.llistar_noticies') }}" class="btn btn-secondary">
+            ← Tornar a notícies
+        </a>
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('admin.editar_noticia', id=noticia.id) }}" class="btn">
+            🔧 Editar notícia
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

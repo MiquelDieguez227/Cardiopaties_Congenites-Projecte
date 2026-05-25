@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar baixa del Newsletter{% endblock %}
+{% block content %}
+<div style="max-width:500px;margin:60px auto;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:15px;">📧</div>
+    <h1>Donar-se de baixa del newsletter?</h1>
+    <p style="color:#555;margin-bottom:30px;">
+        Deixaràs de rebre notificacions de l'associació AMCTE - Mima el Cor.
+        Sempre et pots tornar a subscriure des del nostre web.
+    </p>
+    <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+        <a href="{{ url_for('newsletter.baixa_confirmat', token=token) }}" class="btn" style="background:#d32f2f;">
+            Sí, donar-me de baixa
+        </a>
+        <a href="{{ url_for('public.index') }}" class="btn btn-secondary">Cancel·lar</a>
+    </div>
+</div>
+{% endblock %}

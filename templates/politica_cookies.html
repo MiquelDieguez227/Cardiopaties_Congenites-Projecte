@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Política de Cookies · AMCTE{% endblock %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Política de Cookies</h1>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Última actualització: {{ "%s"|format(today) if today else '12/05/2026' }}</p>
+
+    <h2>Què són les cookies?</h2>
+    <p>Les cookies són petits fitxers de text que s'emmagatzemen al teu navegador quan visites una web.
+        Permeten recordar informació sobre la visita per millorar l'experiència.</p>
+
+    <h2>Cookies que utilitzem</h2>
+
+    <h3 style="margin-top: 24px;">🔒 Cookies tècniques (imprescindibles)</h3>
+    <p>Necessàries per al funcionament de la web. <strong>No requereixen consentiment</strong>.</p>
+    <table style="width:100%; border-collapse: collapse; margin: 12px 0;">
+        <thead>
+            <tr style="background: var(--card-bg); border-bottom: 2px solid #cbd5e1;">
+                <th style="padding: 10px; text-align: left;">Nom</th>
+                <th style="padding: 10px; text-align: left;">Finalitat</th>
+                <th style="padding: 10px; text-align: left;">Durada</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 10px;"><code>session</code></td>
+                <td style="padding: 10px;">Manté la sessió d'usuari (login admin, dades formulari soci)</td>
+                <td style="padding: 10px;">Sessió</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 10px;"><code>csrf_token</code></td>
+                <td style="padding: 10px;">Protecció contra atacs CSRF als formularis</td>
+                <td style="padding: 10px;">Sessió</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px;"><code>cookie_consent_v1</code></td>
+                <td style="padding: 10px;">Recorda la teva tria al banner de cookies (localStorage)</td>
+                <td style="padding: 10px;">Permanent</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 style="margin-top: 24px;">📊 Cookies analítiques (opcionals)</h3>
+    <p>Ens ajuden a entendre com s'utilitza la web. <strong>Requereixen consentiment explícit</strong>.
+        Actualment <strong>no s'utilitzen cookies de tercers</strong> — les estadístiques de visites es guarden
+        de forma anònima a la nostra pròpia base de dades (taula <code>visita_log</code>).</p>
+
+    <h3 style="margin-top: 24px;">📢 Cookies de màrqueting</h3>
+    <p>Aquesta web <strong>NO utilitza cookies de màrqueting ni de tercers</strong> (Google Analytics,
+        Facebook Pixel, etc.).</p>
+
+    <h2>Gestió del consentiment</h2>
+    <p>Pots canviar la teva preferència en qualsevol moment esborrant les dades del navegador
+        (<code>localStorage</code> > <code>cookie_consent_v1</code>) i recarregant la pàgina.</p>
+
+    <button type="button" onclick="localStorage.removeItem('cookie_consent_v1'); location.reload();"
+        style="padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 16px;">
+        Tornar a mostrar el banner de cookies
+    </button>
+
+    <h2 style="margin-top: 32px;">Més informació</h2>
+    <p>Vegeu també la nostra <a href="{{ url_for('public.politica_privacitat') }}"
+            style="color: var(--primary); font-weight: 600;">Política de Privacitat</a>.</p>
+
+    <p style="margin-top: 24px; color: var(--text-muted); font-size: 0.9rem;">
+        Per qualsevol consulta sobre cookies: <a href="{{ url_for('public.contacte') }}"
+            style="color: var(--primary);">contacta'ns</a>.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,376 @@
+{% extends 'base.html' %}
+{% block title %}Fes una Donació · AMCTE - Associació Mima el Cor{% endblock %}
+{% block content %}
+
+<style>
+    .dona-amount-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid var(--primary);
+        margin-bottom: 35px;
+    }
+
+    .dona-amount-btn {
+        background: white;
+        color: var(--primary);
+        border: none;
+        border-right: 2px solid var(--primary);
+        padding: 18px 10px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .dona-amount-btn:last-child {
+        border-right: none;
+    }
+
+    .dona-amount-btn.selected,
+    .dona-amount-btn:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    .payment-tab {
+        padding: 14px 28px;
+        border: 2px solid var(--border);
+        background: white;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-radius: 8px;
+        transition: all 0.2s;
+        color: var(--text-muted);
+    }
+
+    .payment-tab.active-tab {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 4px 15px rgba(211, 47, 47, 0.25);
+    }
+
+    .payment-tab:hover:not(.active-tab) {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+
+    .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-grid-4 {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: #475569;
+    }
+
+    .notice-box {
+        background: #fffde7;
+        border: 1px solid #fef08a;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 30px;
+        font-size: 0.95rem;
+        color: #78350f;
+        line-height: 1.6;
+    }
+
+    .phone-group .flex-container {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1.5px solid var(--input-border) !important;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.2s;
+        height: 48px;
+        box-sizing: border-box;
+    }
+
+    .phone-group .flex-container:focus-within {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+
+    .phone-group .flex-container input,
+    .phone-group .flex-container select {
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+        height: 48px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        line-height: 1.5;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        background-color: white;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+        width: 100%;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+</style>
+
+<div style="max-width: 860px; margin: 0 auto;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 8px;">Fes una Donació ❤️</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px;">
+        El teu suport és fonamental per a l'<strong>Associació Mima el Cor</strong>
+        i les famílies afectades per cardiopaties congènites a les Terres de l'Ebre.
+    </p>
+
+    <div class="card">
+        <form method="post" action="{{ url_for('public.donacio') }}" id="donacioForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- Step 1: Amount -->
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-top:0; margin-bottom: 5px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Import a donar
+            </h3>
+
+            <div class="dona-amount-grid" id="amountGrid">
+                {% for amount in [5, 10, 20, 50] %}
+                <button type="button" class="dona-amount-btn {% if loop.first %}selected{% endif %}"
+                    data-amount="{{ amount }}" onclick="selectAmount(this, '{{ amount }}')">
+                    {{ amount }},00€
+                </button>
+                {% endfor %}
+                <button type="button" class="dona-amount-btn" data-amount="altra" onclick="selectAmount(this, 'altra')">
+                    Altra<br>quantitat
+                </button>
+            </div>
+
+            <div id="altra_import_box" style="display:none; margin-bottom: 30px;">
+                <label class="form-label" for="altra_import">Especifica l'import *</label>
+                <div style="display:flex; align-items:center; gap:10px; max-width:200px;">
+                    <input type="number" id="altra_import" name="altra_import" min="1" step="0.01"
+                        placeholder="Ex: 25.00" style="height:48px;">
+                    <span style="font-size:1.3rem; font-weight:600; color:var(--text-muted);">€</span>
+                </div>
+            </div>
+            <input type="hidden" name="import_donacio" id="import_donacio" value="5">
+
+            <!-- Step 2: Payment Method -->
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-bottom: 5px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Metode de pagament
+            </h3>
+
+            <div style="display:flex; gap:12px; margin-bottom:30px; flex-wrap:wrap;">
+                <button type="button" class="payment-tab active-tab" data-method="paypal" onclick="selectMethod(this)">
+                    PayPal
+                </button>
+                <button type="button" class="payment-tab" data-method="targeta" onclick="selectMethod(this)">
+                    Targeta
+                </button>
+                <button type="button" class="payment-tab" data-method="transferencia" onclick="selectMethod(this)">
+                    Transferència
+                </button>
+            </div>
+            <input type="hidden" name="metode_pagament" id="metode_pagament" value="paypal">
+
+            <!-- PayPal info box -->
+            <div id="info-paypal" class="notice-box" style="display:block;">
+                🅿️ Realitzar el pagament pel servei de PayPal. També podràs crear un perfil de pagament automàtic:<br>
+                <a href="https://www.paypal.com/paypalme/amcte" target="_blank"
+                    style="color: #b45309; font-weight:700;">https://www.paypal.com/paypalme/amcte</a>
+            </div>
+            <div id="info-targeta" class="notice-box" style="display:none;">
+                💳 Podràs realitzar el pagament amb <strong>targeta de crèdit o dèbit</strong> de forma segura i
+                encriptada.
+                El certificat de donació s'emetrà amb les dades del formulari.
+            </div>
+            <div id="info-transferencia" class="notice-box" style="display:none;">
+                🏦 Realitza la transferència al compte <strong>CAIXABANK: ES08 2100 0988 3413 0003 7166</strong>
+                indicant el teu <strong>NIF i nom complet</strong> al concepte.
+                Envia'ns el comprovant a <strong>info@amcte.cat</strong>.
+            </div>
+
+            <!-- Personal Data -->
+            <h3
+                style="color: var(--primary); font-size: 1.25rem; margin-bottom: 5px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">
+                Les teves dades
+            </h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">
+                Necessitem les teves dades per emetre el certificat de donació.
+            </p>
+
+            <div class="form-grid-2">
+                <div>
+                    <label class="form-label">Nom *</label>
+                    <input type="text" name="nom_donant" required value="{{ form_data.get('nom_donant', '') }}"
+                        placeholder="El teu nom">
+                </div>
+                <div>
+                    <label class="form-label">Cognoms *</label>
+                    <input type="text" name="cognoms_donant" required value="{{ form_data.get('cognoms_donant', '') }}"
+                        placeholder="Primer i segon cognom">
+                </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom:20px;">
+                <div>
+                    <label class="form-label">Email *</label>
+                    <input type="email" name="email_donant" required value="{{ form_data.get('email_donant', '') }}"
+                        placeholder="correu@exemple.com">
+                </div>
+                <div class="phone-group">
+                    <label class="form-label">Telèfon</label>
+                    <div class="flex-container">
+                        <select name="prefix_donant"
+                            style="padding: 0 8px; background: #f8fafc; color: #64748b; font-size: 0.9rem; border:none; border-right: 1px solid var(--border); height: 100%; border-radius: 0; width: auto; cursor: pointer; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
+                            <option value="+34" {{ 'selected' if form_data.get('prefix_donant','+34')=='+34' }}>🇪🇸 +34
+                            </option>
+                            <option value="+376" {{ 'selected' if form_data.get('prefix_donant')=='+376' }}>🇦🇩 +376
+                            </option>
+                            <option value="+33" {{ 'selected' if form_data.get('prefix_donant')=='+33' }}>🇫🇷 +33
+                            </option>
+                            <option value="+351" {{ 'selected' if form_data.get('prefix_donant')=='+351' }}>🇵🇹 +351
+                            </option>
+                            <option value="+44" {{ 'selected' if form_data.get('prefix_donant')=='+44' }}>🇬🇧 +44
+                            </option>
+                        </select>
+                        <input type="tel" name="telefon" required value="{{ form_data.get('telefon', '') }}"
+                            placeholder="612 345 678"
+                            style="border:none; width: 100%; border-radius: 0; box-shadow: none; height: 100%;">
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label class="form-label">Adreça *</label>
+                <input type="text" name="adreca_donant" required value="{{ form_data.get('adreca_donant', '') }}"
+                    placeholder="Carrer, número, pis, porta...">
+            </div>
+
+            <div class="form-grid-4">
+                <div>
+                    <label class="form-label">Municipi *</label>
+                    <input type="text" name="municipi_donant" required
+                        value="{{ form_data.get('municipi_donant', '') }}" placeholder="Població">
+                </div>
+                <div>
+                    <label class="form-label">CP *</label>
+                    <input type="text" name="cp_donant" required value="{{ form_data.get('cp_donant', '') }}"
+                        placeholder="Ex: 43681">
+                </div>
+                <div>
+                    <label class="form-label">Província *</label>
+                    <input type="text" name="provincia_donant" required
+                        value="{{ form_data.get('provincia_donant', '') }}" placeholder="Tarragona">
+                </div>
+                <div>
+                    <label class="form-label">País *</label>
+                    <select name="pais_donant" required>
+                        <option value="Espanya" {{ 'selected' if form_data.get('pais_donant','Espanya')=='Espanya' }}>
+                            Espanya</option>
+                        <option value="Andorra" {{ 'selected' if form_data.get('pais_donant')=='Andorra' }}>Andorra
+                        </option>
+                        <option value="França" {{ 'selected' if form_data.get('pais_donant')=='França' }}>França
+                        </option>
+                        <option value="Altre" {{ 'selected' if form_data.get('pais_donant')=='Altre' }}>Altre</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-bottom:30px;">
+                <label class="form-label">NIF / DNI / Passaport *</label>
+                <input type="text" name="nif_donant" required value="{{ form_data.get('nif_donant', '') }}"
+                    placeholder="12345678A" style="max-width:220px; text-transform:uppercase;">
+                <p style="margin:6px 0 0; font-size:0.8rem; color:#64748B;">
+                    Necessitem el document d'identitat per a l'expedició del certificat de donació fiscal.
+                </p>
+            </div>
+
+            <button type="submit" class="btn"
+                style="width:100%; padding:16px; font-size:1.1rem; box-shadow: 0 4px 15px rgba(211,47,47,0.25);">
+                Donar
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    const amounts = [5, 10, 20, 50];
+    let selectedAmount = 5;
+    let selectedMethod = 'paypal';
+
+    function selectAmount(btn, value) {
+        document.querySelectorAll('.dona-amount-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const altreBox = document.getElementById('altra_import_box');
+        const altreInput = document.getElementById('altra_import');
+        if (value === 'altra') {
+            altreBox.style.display = 'block';
+            altreInput.setAttribute('required', '');
+            document.getElementById('import_donacio').value = '';
+        } else {
+            altreBox.style.display = 'none';
+            altreInput.removeAttribute('required');
+            selectedAmount = value;
+            document.getElementById('import_donacio').value = value;
+        }
+    }
+
+    function selectMethod(btn) {
+        document.querySelectorAll('.payment-tab').forEach(b => b.classList.remove('active-tab'));
+        btn.classList.add('active-tab');
+        selectedMethod = btn.dataset.method;
+        document.getElementById('metode_pagament').value = selectedMethod;
+
+        ['paypal', 'targeta', 'transferencia'].forEach(m => {
+            document.getElementById('info-' + m).style.display = m === selectedMethod ? 'block' : 'none';
+        });
+    }
+
+    document.getElementById('donacioForm').addEventListener('submit', (e) => {
+        const importField = document.getElementById('import_donacio').value;
+        const altreVal = document.getElementById('altra_import').value;
+        if (!importField && !altreVal) {
+            e.preventDefault();
+            alert('Si us plau, especifica l\'import de la donació.');
+            return;
+        }
+        if (!importField && altreVal) {
+            document.getElementById('import_donacio').value = altreVal;
+        }
+    });
+</script>
+
+{% endblock %}

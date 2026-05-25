@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% block title %}Editar Post Instagram · Admin{% endblock %}
+
+{% block body_class %}admin-layout{% endblock %}
+{% block main_class %}admin-layout-main{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+        color: #333;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        background: white;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #d32f2f;
+        box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+
+    textarea.form-input {
+        resize: vertical;
+        min-height: 260px;
+        line-height: 1.6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+    <a href="{{ url_for('admin.dashboard') }}" style="color:#aaa;text-decoration:none;font-size:0.85rem;">
+        ← Tornar al panell
+    </a>
+    <span style="color:#ddd;">|</span>
+    <h1 style="margin:0;font-size:1.5rem;">✏️ Editar Post Instagram</h1>
+</div>
+
+<div style="background:white;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,0.08);padding:32px 36px;">
+
+    <div style="background:#fff8f0; padding:15px; border-radius:10px; border:1px dashed #fed7aa; margin-bottom:24px;">
+        <p style="margin:0; font-weight:600; color:#92400e; font-size:0.9rem;">
+            ⚠️ Els canvis que facis aquí <strong>solament afecten a la pagina web</strong>. El post original a Instagram
+            no es modificara automaticament, s'haurà de fer manualment!!!
+            {% if post.permalink %}
+            <a href="{{ post.permalink }}" target="_blank" rel="noopener"
+               style="color:#be123c;font-weight:700;text-decoration:underline;margin-left:6px;">post instagram ↗</a>
+            {% endif %}
+        </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="ig-edit-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="titol">Títol *</label>
+            <input type="text" id="titol" name="titol" class="form-input" required
+                value="{{ post.titol or '' }}" placeholder="Títol del post...">
+        </div>
+
+        <div class="form-group">
+            <label for="caption">Contingut *</label>
+            <textarea id="caption" name="caption" class="form-input" required
+                placeholder="Descripció del post...">{{ post.caption or '' }}</textarea>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group">
+                <label for="imatge_file">Pujar imatge des del teu ordinador</label>
+                <input type="file" id="imatge_file" name="imatge_file" accept="image/*" class="form-input"
+                    style="padding:7px;">
+                <small style="color:#aaa;font-size:0.78rem;margin-top:4px;display:block;">
+                    JPG, PNG, GIF... (màx recomanat: 2MB)
+                </small>
+            </div>
+            <div class="form-group">
+                <label for="imatge_url">O URL d'imatge externa</label>
+                <input type="text" id="imatge_url" name="imatge_url" class="form-input"
+                    value="{{ post.media_url or '' }}" placeholder="https://exemple.com/foto.jpg">
+                <small style="color:#aaa;font-size:0.78rem;margin-top:4px;display:block;">
+                    Si puges un fitxer, té prioritat sobre la URL
+                </small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Categories <small style="color:#94a3b8; font-weight:400;">(opcional, en pots triar més d'una)</small></label>
+            {% set post_cat_ids = (post.categories | map(attribute='id') | list) %}
+            <div id="cat-chips" style="display:flex; flex-wrap:wrap; gap:8px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; align-items:center;">
+                {% for c in all_categories %}
+                <label class="cat-chip" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:white; border:1px solid #cbd5e1; border-radius:20px; cursor:pointer; font-size:0.88rem; font-weight:500;">
+                    <input type="checkbox" name="categories" value="{{ c.id }}"
+                           {% if c.id in post_cat_ids %}checked{% endif %}
+                           style="accent-color:#d32f2f;">
+                    {{ c.nom }}
+                </label>
+                {% endfor %}
+                <button type="button" id="btn-nova-cat"
+                        style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:white;border:1px dashed #d32f2f;color:#d32f2f;border-radius:20px;cursor:pointer;font-size:0.88rem;font-weight:600;">
+                    ＋ Nova categoria
+                </button>
+            </div>
+            <div id="nova-cat-box"
+                 style="display:none; margin-top:10px; padding:14px; background:#fff; border:1px solid #fecaca; border-radius:10px;">
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="nova-cat-nom" placeholder="Nom de la nova categoria..." maxlength="50"
+                           class="form-input" style="flex:1; margin:0;">
+                    <button type="button" id="nova-cat-guardar" class="btn" style="padding:9px 18px;">Crear</button>
+                    <button type="button" id="nova-cat-cancellar" class="btn btn-secondary" style="padding:9px 14px;">×</button>
+                </div>
+                <small id="nova-cat-error" style="color:#dc2626; font-size:0.8rem; display:none; margin-top:6px;"></small>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:10px;padding-top:20px;border-top:1px solid #f0f0f0;">
+            <button type="submit" class="btn" style="padding:11px 28px;font-size:1rem;">
+                💾 Guardar Canvis
+            </button>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary"
+                style="padding:11px 22px;font-size:1rem;">
+                Cancel·lar
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+(function() {
+    var form = document.getElementById('ig-edit-form');
+    if (form) {
+        var isDirty = false;
+        form.querySelectorAll('input, textarea').forEach(function(el) {
+            var evt = (el.tagName === 'TEXTAREA' || el.type === 'text') ? 'input' : 'change';
+            el.addEventListener(evt, function() { isDirty = true; });
+        });
+        window.addEventListener('beforeunload', function(e) {
+            if (!isDirty) return;
+            e.preventDefault();
+            e.returnValue = '';
+        });
+        form.addEventListener('submit', function() { isDirty = false; });
+    }
+})();
+
+(function() {
+    var btn = document.getElementById('btn-nova-cat');
+    if (!btn) return;
+    var box = document.getElementById('nova-cat-box');
+    var input = document.getElementById('nova-cat-nom');
+    var saveBtn = document.getElementById('nova-cat-guardar');
+    var cancelBtn = document.getElementById('nova-cat-cancellar');
+    var errEl = document.getElementById('nova-cat-error');
+    var chipsContainer = document.getElementById('cat-chips');
+
+    function showErr(msg) { errEl.textContent = msg; errEl.style.display = 'block'; }
+    function clearErr() { errEl.textContent = ''; errEl.style.display = 'none'; }
+    function openBox() { box.style.display = 'block'; input.value = ''; clearErr(); input.focus(); }
+    function closeBox() { box.style.display = 'none'; clearErr(); }
+
+    btn.addEventListener('click', openBox);
+    cancelBtn.addEventListener('click', closeBox);
+    input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); saveBtn.click(); }
+        if (e.key === 'Escape') { closeBox(); }
+    });
+
+    saveBtn.addEventListener('click', function() {
+        var nom = input.value.trim();
+        if (!nom) { showErr('Posa un nom.'); return; }
+        var existents = chipsContainer.querySelectorAll('label.cat-chip');
+        for (var i = 0; i < existents.length; i++) {
+            if (existents[i].textContent.trim().toLowerCase() === nom.toLowerCase()) {
+                existents[i].querySelector('input').checked = true;
+                closeBox();
+                return;
+            }
+        }
+        var fd = new FormData();
+        fd.append('nom', nom);
+        fd.append('csrf_token', '{{ csrf_token() }}');
+        saveBtn.disabled = true;
+        fetch('{{ url_for("admin.crear_categoria_ajax") }}', {
+            method: 'POST', body: fd, credentials: 'same-origin',
+        }).then(function(r) { return r.json().then(function(j) { return {ok: r.ok, body: j}; }); })
+          .then(function(res) {
+              saveBtn.disabled = false;
+              if (!res.ok) { showErr(res.body.error || 'Error'); return; }
+              var label = document.createElement('label');
+              label.className = 'cat-chip';
+              label.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:white;border:1px solid #cbd5e1;border-radius:20px;cursor:pointer;font-size:0.88rem;font-weight:500;';
+              var cb = document.createElement('input');
+              cb.type = 'checkbox'; cb.name = 'categories'; cb.value = res.body.id;
+              cb.checked = true; cb.style.accentColor = '#d32f2f';
+              label.appendChild(cb);
+              label.appendChild(document.createTextNode(' ' + res.body.nom));
+              chipsContainer.insertBefore(label, btn);
+              closeBox();
+          })
+          .catch(function() { saveBtn.disabled = false; showErr('Error de xarxa.'); });
+    });
+})();
+</script>
+{% endblock %}

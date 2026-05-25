@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login · AMCTE - Associació Mima el Cor</title>
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-hover: #b71c1c;
+            --bg: #fdfdfd;
+            --text: #1a1a1a;
+            --border: #ececec;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo-box {
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+            color: var(--text);
+        }
+
+        p.subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            background: #fdfdfd;
+            color: var(--text);
+            -webkit-text-fill-color: var(--text);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+            -webkit-text-fill-color: #94a3b8;
+            opacity: 1;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+            background: white;
+        }
+
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--text);
+            -webkit-box-shadow: 0 0 0 1000px #fdfdfd inset;
+            caret-color: var(--text);
+        }
+
+        html[data-theme="dark"] input:-webkit-autofill,
+        html[data-theme="dark"] input:-webkit-autofill:hover,
+        html[data-theme="dark"] input:-webkit-autofill:focus {
+            -webkit-text-fill-color: var(--text);
+            -webkit-box-shadow: 0 0 0 1000px #0f172a inset;
+            caret-color: var(--text);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(211, 47, 47, 0.25);
+        }
+
+        .flash {
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #dcfce7;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fee2e2;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Dark mode */
+        html[data-theme="dark"] {
+            --primary: #ef4444;
+            --primary-hover: #f87171;
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --border: #334155;
+        }
+        html[data-theme="dark"] body { background-color: var(--bg); color: var(--text); }
+        html[data-theme="dark"] .login-card { background: #1e293b; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
+        html[data-theme="dark"] input { background: #0f172a; color: var(--text); border-color: var(--border); }
+        html[data-theme="dark"] input:focus { background: #0f172a; border-color: var(--primary); }
+        html[data-theme="dark"] h1 { color: var(--text); }
+        html[data-theme="dark"] p.subtitle { color: #94a3b8; }
+        html[data-theme="dark"] label { color: #cbd5e1; }
+        html[data-theme="dark"] .back-link { color: #94a3b8; }
+        html[data-theme="dark"] .back-link:hover { color: var(--primary); }
+        html[data-theme="dark"] .success { background: #064e3b; color: #a7f3d0; border-color: #065f46; }
+        html[data-theme="dark"] .error { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
+
+        img.logo-dark { display: none; }
+        html[data-theme="dark"] img.logo-light { display: none; }
+        html[data-theme="dark"] img.logo-dark { display: inline-block; }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="logo-box">
+            <img src="{{ url_for('static', filename='img/logo_amcte.png') }}" alt="AMCTE Logo" class="logo-img logo-light">
+            <img src="{{ url_for('static', filename='img/logo_amcte_dark.png') }}" alt="AMCTE Logo" class="logo-img logo-dark">
+            <h1>Accés Administració</h1>
+            <p class="subtitle">Gestió del portal AMCTE</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {% if category == 'error' %}⚠️{% else %}✅{% endif %} {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('admin.login') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="username">Nom d'usuari</label>
+                <input type="text" id="username" name="username" placeholder="admin" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Contrasenya</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit">Iniciar Sessió</button>
+        </form>
+
+        <a href="{{ url_for('public.index') }}" class="back-link">← Tornar al web públic</a>
+    </div>
+</body>
+
+</html>

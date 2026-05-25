@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.titol or (post.caption[:60] if post.caption else "Publicació") }} - AMCTE{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ post.titol or (post.caption[:80] if post.caption else 'Publicació AMCTE') }}">
+<meta property="og:description" content="{{ (post.caption or '')[:200] }}">
+<meta property="og:image" content="{{ post.media_url or url_for('static', filename='img/logo_amcte.jpg', _external=True) }}">
+<meta property="og:url" content="{{ request.url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AMCTE">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto;">
+    <div class="card" style="padding: 50px 60px;">
+
+        {% if post.titol %}
+        <h1 style="font-size:2.8rem; line-height:1.1; margin-bottom:15px; color:var(--text);">{{ post.titol }}</h1>
+        {% endif %}
+
+        <div class="meta" style="display:flex; align-items:center; gap:15px; margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:15px; flex-wrap:wrap;">
+            <span style="color:var(--text-muted); font-size:0.95rem;">
+                {%- if post.timestamp -%}
+                    {{ post.timestamp[8:10] }}/{{ post.timestamp[5:7] }}/{{ post.timestamp[:4] }} · {{ post.timestamp[11:16] }}
+                {%- endif -%}
+            </span>
+            {% if session.get('user_id') %}
+            <span style="color: var(--text-muted);">·</span>
+            <span style="background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">
+                👁 {{ visites }} {{ 'vista' if visites == 1 else 'vistes' }}
+            </span>
+            {% endif %}
+        </div>
+
+        <!-- Imatge principal -->
+        {% if post.media_url %}
+        <div style="margin: 0 0 30px;">
+            <img src="{{ post.media_url }}" alt="{{ post.titol or 'Publicació Instagram AMCTE' }}" loading="lazy"
+                 style="display:block; max-width:100%; max-height:700px; width:auto; height:auto; margin:0 auto; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+        {% endif %}
+
+        <!-- Cos del text (caption) -->
+        {% if post.caption %}
+        <div style="font-size:1.1rem; line-height:1.85; color:#334155; white-space:pre-line;">
+            {{ post.caption }}
+        </div>
+        {% else %}
+        <p style="color:#aaa; font-style:italic; font-size:1rem;">Aquesta publicació no té descripció.</p>
+        {% endif %}
+
+        <!-- Peu: veure a Instagram -->
+        {% if post.permalink %}
+        <div style="margin-top:40px; padding:20px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; display:flex; align-items:center; gap:14px;">
+            <i class="fab fa-instagram" style="font-size:1.8rem; background:linear-gradient(135deg,#f09433,#bc1888); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"></i>
+            <div>
+                <p style="margin:0 0 4px; font-weight:700; color:var(--text); font-size:0.95rem;">Veure l'original a Instagram</p>
+                <a href="{{ post.permalink }}" target="_blank" style="color:var(--primary); font-size:0.88rem; font-weight:600; text-decoration:none;">
+                    Obre a @mimarelcor_te →
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top:30px;">
+        <a href="{{ url_for('public.llistar_noticies') }}" class="btn btn-secondary">
+            ← Tornar a publicacions
+        </a>
+    </div>
+</div>
+{% endblock %}

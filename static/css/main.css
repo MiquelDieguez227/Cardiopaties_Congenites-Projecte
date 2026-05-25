@@ -1,0 +1,1003 @@
+        /* Divider sota títol amb gradient vermell→transparent (substitueix border:#f0f0f0) */
+        [style*="border-bottom: 2px solid #f0f0f0"],
+        [style*="border-bottom:2px solid #f0f0f0"] {
+            position: relative;
+            border-bottom: none !important;
+            padding-bottom: 14px !important;
+        }
+        [style*="border-bottom: 2px solid #f0f0f0"]::after,
+        [style*="border-bottom:2px solid #f0f0f0"]::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d32f2f 0%, #f87171 40%, rgba(248, 113, 113, 0) 100%);
+            border-radius: 3px;
+        }
+        html[data-theme="dark"] [style*="border-bottom: 2px solid #f0f0f0"]::after,
+        html[data-theme="dark"] [style*="border-bottom:2px solid #f0f0f0"]::after {
+            background: linear-gradient(90deg, #ef4444 0%, #fca5a5 40%, rgba(252, 165, 165, 0) 100%);
+        }
+
+        /* Estil global d'inputs/selects/textareas (light mode) */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        input[type="password"],
+        input[type="search"],
+        input[type="url"],
+        select,
+        textarea {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.05s;
+        }
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="tel"]:hover,
+        input[type="number"]:hover,
+        input[type="date"]:hover,
+        input[type="password"]:hover,
+        select:hover,
+        textarea:hover { border-color: #94a3b8; }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="password"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #d32f2f;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
+            outline: none;
+        }
+
+        :root {
+            --primary: #d32f2f;
+            --primary-hover: #b71c1c;
+            --secondary: #212121;
+            --bg: #eef2f7;
+            --bg-elev: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #666;
+            --border: #e2e8f0;
+            --input-border: #94a3b8;
+            --card-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+            --header-h: 100px;
+        }
+
+        html[data-theme="dark"] {
+            --primary: #ef4444;
+            --primary-hover: #f87171;
+            --secondary: #f5f5f5;
+            --bg: #0f172a;
+            --bg-elev: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-border: #475569;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        html[data-theme="dark"] body { background-color: var(--bg) !important; color: var(--text); }
+        html[data-theme="dark"] header { background-color: #1e293b !important; border-bottom-color: var(--primary); }
+        html[data-theme="dark"] nav a { color: var(--text); }
+        html[data-theme="dark"] nav a:hover { color: var(--primary); }
+        html[data-theme="dark"] footer { background-color: #0b1220 !important; color: var(--text-muted); }
+        html[data-theme="dark"] footer a { color: var(--text-muted); }
+
+        html[data-theme="dark"] .card,
+        html[data-theme="dark"] .post-card,
+        html[data-theme="dark"] .section-card,
+        html[data-theme="dark"] .stat-card,
+        html[data-theme="dark"] .snav,
+        html[data-theme="dark"] .admin-section .card { background-color: #1e293b !important; color: var(--text); border-color: var(--border); }
+
+        html[data-theme="dark"] p,
+        html[data-theme="dark"] span,
+        html[data-theme="dark"] li,
+        html[data-theme="dark"] td,
+        html[data-theme="dark"] th,
+        html[data-theme="dark"] label,
+        html[data-theme="dark"] small,
+        html[data-theme="dark"] strong,
+        html[data-theme="dark"] div { color: inherit; }
+        html[data-theme="dark"] .post-title,
+        html[data-theme="dark"] h1, html[data-theme="dark"] h2,
+        html[data-theme="dark"] h3, html[data-theme="dark"] h4,
+        html[data-theme="dark"] h5, html[data-theme="dark"] h6 { color: var(--text); }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] textarea,
+        html[data-theme="dark"] select { background-color: #0f172a; color: var(--text); border-color: var(--border); }
+        html[data-theme="dark"] .post-preview,
+        html[data-theme="dark"] .post-date { color: var(--text-muted); }
+        html[data-theme="dark"] .post-no-img { background-color: #0f172a; }
+        html[data-theme="dark"] table,
+        html[data-theme="dark"] .modern-table { 
+            background-color: #1e293b !important; 
+            color: var(--text) !important; 
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] th {
+            background-color: #0f172a !important;
+            color: var(--text-muted) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        html[data-theme="dark"] td {
+            border-bottom-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .badge-categoria { background:#334155 !important; color:#f1f5f9 !important; }
+
+        /* Override inline backgrounds blancs/clars en dark mode */
+        html[data-theme="dark"] [style*="background: white"],
+        html[data-theme="dark"] [style*="background:white"],
+        html[data-theme="dark"] [style*="background-color: white"],
+        html[data-theme="dark"] [style*="background-color:white"],
+        html[data-theme="dark"] [style*="background: #fff"],
+        html[data-theme="dark"] [style*="background:#fff"],
+        html[data-theme="dark"] [style*="background: #f8fafc"],
+        html[data-theme="dark"] [style*="background:#f8fafc"],
+        html[data-theme="dark"] [style*="background: #f1f5f9"],
+        html[data-theme="dark"] [style*="background:#f1f5f9"],
+        html[data-theme="dark"] [style*="background:#f5f5f5"],
+        html[data-theme="dark"] [style*="background: #f5f5f5"] {
+            background-color: #1e293b !important;
+            color: var(--text);
+        }
+        /* Backgrounds groguets/avis (fefce8, fff8f0, fffbeb, fff7ed, fff1f2) → fosc amb to */
+        html[data-theme="dark"] [style*="background:#fefce8"],
+        html[data-theme="dark"] [style*="background: #fefce8"],
+        html[data-theme="dark"] [style*="background:#fff8f0"],
+        html[data-theme="dark"] [style*="background: #fff8f0"],
+        html[data-theme="dark"] [style*="background:#ffedd5"],
+        html[data-theme="dark"] [style*="background: #ffedd5"],
+        html[data-theme="dark"] [style*="background:#fff7ed"],
+        html[data-theme="dark"] [style*="background: #fff7ed"],
+        html[data-theme="dark"] [style*="background:#fffbeb"],
+        html[data-theme="dark"] [style*="background: #fffbeb"],
+        html[data-theme="dark"] [style*="background:#fffde7"],
+        html[data-theme="dark"] [style*="background: #fffde7"],
+        html[data-theme="dark"] [style*="background:#fff5f5"],
+        html[data-theme="dark"] [style*="background: #fff5f5"],
+        html[data-theme="dark"] [style*="background:#fef2f2"],
+        html[data-theme="dark"] [style*="background: #fef2f2"],
+        html[data-theme="dark"] [style*="background:#fff1f2"],
+        html[data-theme="dark"] [style*="background: #fff1f2"],
+        html[data-theme="dark"] [style*="background:#ffe4e6"],
+        html[data-theme="dark"] [style*="background: #ffe4e6"],
+        html[data-theme="dark"] [style*="background:#f0fdf4"],
+        html[data-theme="dark"] [style*="background: #f0fdf4"],
+        html[data-theme="dark"] [style*="background:#eff6ff"],
+        html[data-theme="dark"] [style*="background: #eff6ff"] {
+            background-color: #292524 !important;
+            color: var(--text) !important;
+        }
+        /* Quill editor en dark mode */
+        html[data-theme="dark"] .ql-toolbar.ql-snow {
+            background: #1e293b !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-picker,
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-picker-label,
+        html[data-theme="dark"] .ql-toolbar.ql-snow button { color: var(--text); }
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-stroke { stroke: #cbd5e1 !important; }
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-fill { fill: #cbd5e1 !important; }
+        html[data-theme="dark"] .ql-toolbar.ql-snow button:hover .ql-stroke,
+        html[data-theme="dark"] .ql-toolbar.ql-snow button.ql-active .ql-stroke { stroke: var(--primary) !important; }
+        html[data-theme="dark"] .ql-toolbar.ql-snow button:hover,
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-picker:hover {
+            background: #0f172a !important;
+        }
+        html[data-theme="dark"] .ql-toolbar.ql-snow .ql-picker-options {
+            background: #1e293b !important;
+            border-color: var(--border) !important;
+            color: var(--text);
+        }
+        html[data-theme="dark"] #editor-container {
+            background: #0f172a !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .ql-editor {
+            background: #0f172a !important;
+            color: var(--text) !important;
+        }
+        html[data-theme="dark"] .ql-editor.ql-blank::before { color: #64748b !important; font-style: italic; }
+        html[data-theme="dark"] .ql-snow .ql-picker-label { color: var(--text) !important; }
+
+        /* Banner taronja avis IG (background:#fff8f0 o #ffedd5) → text clar en dark */
+        html[data-theme="dark"] [style*="background:#fff8f0"],
+        html[data-theme="dark"] [style*="background: #fff8f0"],
+        html[data-theme="dark"] [style*="background:#ffedd5"],
+        html[data-theme="dark"] [style*="background: #ffedd5"] {
+            color: #fde68a !important;
+            border-color: #78350f !important;
+        }
+        html[data-theme="dark"] [style*="background:#fff8f0"] strong,
+        html[data-theme="dark"] [style*="background: #fff8f0"] strong,
+        html[data-theme="dark"] [style*="background:#fff8f0"] p,
+        html[data-theme="dark"] [style*="background: #fff8f0"] p,
+        html[data-theme="dark"] [style*="background:#ffedd5"] strong,
+        html[data-theme="dark"] [style*="background: #ffedd5"] strong,
+        html[data-theme="dark"] [style*="background:#ffedd5"] p,
+        html[data-theme="dark"] [style*="background: #ffedd5"] p { color: #fde68a !important; }
+        
+        html[data-theme="dark"] [style*="background:#fff8f0"] a,
+        html[data-theme="dark"] [style*="background: #fff8f0"] a,
+        html[data-theme="dark"] [style*="background:#ffedd5"] a,
+        html[data-theme="dark"] [style*="background: #ffedd5"] a { color: #fca5a5 !important; }
+
+        /* Banner rosa Instagram (background:#ffe4e6) → text clar en dark */
+        html[data-theme="dark"] [style*="background:#ffe4e6"],
+        html[data-theme="dark"] [style*="background: #ffe4e6"] {
+            border-color: #7f1d1d !important;
+        }
+        html[data-theme="dark"] [style*="background:#ffe4e6"] label,
+        html[data-theme="dark"] [style*="background: #ffe4e6"] label,
+        html[data-theme="dark"] [style*="background:#ffe4e6"] i,
+        html[data-theme="dark"] [style*="background: #ffe4e6"] i { color: #fda4af !important; }
+        html[data-theme="dark"] [style*="background:#ffe4e6"] small,
+        html[data-theme="dark"] [style*="background: #ffe4e6"] small { color: #fecaca !important; }
+
+        /* Forçar text fosc inline → clar en dark */
+        html[data-theme="dark"] [style*="color: #1a"],
+        html[data-theme="dark"] [style*="color:#1a"],
+        html[data-theme="dark"] [style*="color: #111"],
+        html[data-theme="dark"] [style*="color:#111"],
+        html[data-theme="dark"] [style*="color: #333"],
+        html[data-theme="dark"] [style*="color:#333"],
+        html[data-theme="dark"] [style*="color: #475"],
+        html[data-theme="dark"] [style*="color:#475"] {
+            color: var(--text) !important;
+        }
+
+        /* Logo dual: light visible per defecte, dark amagat */
+        img.logo-dark { display: none !important; }
+        html[data-theme="dark"] img.logo-light { display: none !important; }
+        html[data-theme="dark"] img.logo-dark { display: block !important; }
+
+        /* Components específics que no agafa l'attr selector */
+        html[data-theme="dark"] .cat-filter-pill {
+            background: #1e293b !important;
+            color: #cbd5e1 !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .cat-filter-pill:hover { color: var(--primary) !important; }
+        html[data-theme="dark"] .cat-filter-pill.active {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+        }
+        html[data-theme="dark"] .badge-categoria {
+            background: #292524 !important;
+            color: #fda4a4 !important;
+            border-color: #7f1d1d !important;
+        }
+        html[data-theme="dark"] .payment-tab {
+            background: #1e293b !important;
+            color: var(--text-muted) !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .payment-tab.active-tab {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+        }
+        html[data-theme="dark"] .notice-box {
+            background: #292524 !important;
+            color: #fde68a !important;
+            border-color: #78350f !important;
+        }
+        html[data-theme="dark"] .form-label,
+        html[data-theme="dark"] label { color: var(--text) !important; }
+        html[data-theme="dark"] .phone-group .flex-container,
+        html[data-theme="dark"] .phone-input-group .flex-container {
+            background: #0f172a !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .phone-group .flex-container input,
+        html[data-theme="dark"] .phone-group .flex-container select,
+        html[data-theme="dark"] .phone-input-group .flex-container input,
+        html[data-theme="dark"] .phone-input-group .flex-container select {
+            background: transparent !important;
+            color: var(--text) !important;
+        }
+        html[data-theme="dark"] option { background: #1e293b; color: var(--text); }
+
+        /* Pàgina contacte */
+        html[data-theme="dark"] .contact-info-card,
+        html[data-theme="dark"] .contact-form-card {
+            background: #1e293b !important;
+            border-color: var(--border) !important;
+            color: var(--text);
+        }
+        html[data-theme="dark"] .contact-icon {
+            background: #292524 !important;
+            border-color: #7f1d1d !important;
+        }
+        html[data-theme="dark"] .contact-details p { color: var(--text-muted); }
+        html[data-theme="dark"] .form-control {
+            background: #0f172a !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .form-control:focus {
+            background: #0f172a !important;
+            border-color: var(--primary) !important;
+        }
+
+        /* Panell admin: sidebar nav */
+        html[data-theme="dark"] .snav {
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            border-left-color: transparent !important;
+        }
+        html[data-theme="dark"] .snav:hover {
+            background: #0f172a !important;
+            color: var(--text) !important;
+        }
+        html[data-theme="dark"] .snav.active-snav {
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #fca5a5 !important;
+            border-left: 4px solid var(--primary) !important;
+        }
+        html[data-theme="dark"] .badge-red { background: #7f1d1d !important; color: #fecaca !important; }
+        html[data-theme="dark"] .badge-blue { background: #1e3a8a !important; color: #bfdbfe !important; }
+        html[data-theme="dark"] .badge-green { background: #14532d !important; color: #bbf7d0 !important; }
+
+        /* Files de notícies admin */
+        html[data-theme="dark"] .noticia-row {
+            background: #1e293b !important;
+            border-color: var(--border) !important;
+            color: var(--text);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+        }
+        html[data-theme="dark"] .noticia-row:hover {
+            background: #243044 !important;
+            border-color: #475569 !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+        }
+        html[data-theme="dark"] .act-view {
+            background: #0f172a !important; color: #cbd5e1 !important; border-color: var(--border) !important;
+        }
+        html[data-theme="dark"] .act-edit {
+            background: #1e3a8a !important; color: #bfdbfe !important; border-color: #1e40af !important;
+        }
+        html[data-theme="dark"] .act-del {
+            background: #7f1d1d !important; color: #fecaca !important; border-color: #991b1b !important;
+        }
+
+        /* Donació: caixes import + inputs */
+        html[data-theme="dark"] .dona-amount-btn {
+            background: #1e293b !important;
+            color: #fda4a4 !important;
+        }
+        html[data-theme="dark"] .dona-amount-btn.selected,
+        html[data-theme="dark"] .dona-amount-btn:hover {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+        /* Inputs/selects/textareas — force fons fosc + text blanc en dark */
+        html[data-theme="dark"] input[type="text"],
+        html[data-theme="dark"] input[type="email"],
+        html[data-theme="dark"] input[type="tel"],
+        html[data-theme="dark"] input[type="number"],
+        html[data-theme="dark"] input[type="date"],
+        html[data-theme="dark"] input[type="password"],
+        html[data-theme="dark"] input[type="search"],
+        html[data-theme="dark"] input[type="url"],
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] textarea {
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+            border-color: var(--border) !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        html[data-theme="dark"] input::placeholder,
+        html[data-theme="dark"] textarea::placeholder {
+            color: #64748b !important;
+            -webkit-text-fill-color: #64748b !important;
+            opacity: 1 !important;
+            font-style: italic;
+        }
+
+        /* Input type=date — placeholder dd/mm/aaaa en dark */
+        html[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-year-field,
+        html[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-month-field,
+        html[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-day-field,
+        html[data-theme="dark"] input[type="date"]::-webkit-datetime-edit-text {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        html[data-theme="dark"] input[type="date"]:not(:focus):invalid::-webkit-datetime-edit-year-field,
+        html[data-theme="dark"] input[type="date"]:not(:focus):invalid::-webkit-datetime-edit-month-field,
+        html[data-theme="dark"] input[type="date"]:not(:focus):invalid::-webkit-datetime-edit-day-field {
+            color: #64748b !important;
+            -webkit-text-fill-color: #64748b !important;
+        }
+        html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85);
+            cursor: pointer;
+        }
+        html[data-theme="dark"] input:-webkit-autofill,
+        html[data-theme="dark"] input:-webkit-autofill:focus,
+        html[data-theme="dark"] input:-webkit-autofill:hover,
+        html[data-theme="dark"] input:-internal-autofill-selected,
+        html[data-theme="dark"] select:-webkit-autofill,
+        html[data-theme="dark"] textarea:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important;
+            -webkit-text-fill-color: var(--text) !important;
+            caret-color: var(--text) !important;
+            background-color: #0f172a !important;
+            background-image: none !important;
+            color: var(--text) !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        /* Autofill dins phone group wrappers (selects amb fons transparent + box-shadow inset) */
+        html[data-theme="dark"] .phone-group .flex-container select:-webkit-autofill,
+        html[data-theme="dark"] .phone-input-group .flex-container select:-webkit-autofill,
+        html[data-theme="dark"] .phone-group .flex-container input:-webkit-autofill,
+        html[data-theme="dark"] .phone-input-group .flex-container input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+            -webkit-text-fill-color: var(--text) !important;
+        }
+
+
+        .theme-toggle {
+            background: transparent; border: 1px solid var(--border); cursor: pointer;
+            width: 38px; height: 38px; border-radius: 10px; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 1.1rem;
+            transition: background 0.15s, transform 0.15s; color: var(--text);
+        }
+        .theme-toggle:hover { background: var(--border); transform: scale(1.05); }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .logo {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            color: var(--text);
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        main.container {
+            padding-bottom: 60px;
+        }
+
+        /* Navbar sempre edge-to-edge (logo flush left, toggle flush right) — igual en pages públiques i admin */
+        header > .container.navbar {
+            max-width: none !important;
+            padding: 0 32px;
+        }
+
+        /* Modificador per a panell admin ample (main) */
+        .admin-layout main.container {
+            max-width: 96vw !important;
+        }
+
+        main.admin-layout-main {
+            padding: 2rem 0 !important;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .main-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .logo-text .sub-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a.highlight {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        nav a.highlight:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ccc;
+            padding: 0;
+            margin-top: auto;
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 20px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand {
+            flex: 0 0 auto;
+        }
+
+        .footer-brand h4 {
+            margin: 0 0 6px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .footer-brand p {
+            margin: 0;
+            color: #8899aa;
+            font-size: 0.85rem;
+        }
+
+        .footer-newsletter-box {
+            flex: 1 1 320px;
+            max-width: 440px;
+        }
+
+        .footer-newsletter-box h4 {
+            margin: 0 0 10px;
+            color: #eee;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .footer-newsletter-box form {
+            display: flex;
+            gap: 0;
+        }
+
+        .footer-newsletter-box input[type="email"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .footer-newsletter-box input[type="email"]::placeholder {
+            color: #7889a0;
+        }
+
+        .footer-newsletter-box input[type="email"]:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-newsletter-box button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e53935, #d32f2f);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .footer-newsletter-box button:hover {
+            background: linear-gradient(135deg, #f44336, #e53935);
+            transform: translateY(-1px);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #8899aa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffcdd2;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #556677;
+            margin: 0;
+        }
+
+        /* Flash Messages */
+        .flash {
+            position: relative;
+            padding: 14px 44px 14px 20px;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.3s ease-out;
+            transition: opacity 0.4s ease, transform 0.4s ease, margin 0.4s ease, padding 0.4s ease, max-height 0.4s ease;
+            max-height: 200px;
+            overflow: hidden;
+        }
+        .flash.flash-dismissing {
+            opacity: 0;
+            transform: translateY(-10px);
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            max-height: 0;
+        }
+        .flash-close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.6;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        .flash-close:hover {
+            opacity: 1;
+            background: rgba(0,0,0,0.08);
+        }
+        html[data-theme="dark"] .flash-close:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .flash.success,
+        .success {
+            background-color: #f0fdf4 !important;
+            color: #166534 !important;
+            border: 1px solid #bbf7d0 !important;
+        }
+
+        .flash.error,
+        .error {
+            background-color: #fef2f2 !important;
+            color: #991b1b !important;
+            border: 1px solid #fecaca !important;
+        }
+
+        .flash.warning,
+        .warning {
+            background-color: #fffbeb !important;
+            color: #92400e !important;
+            border: 1px solid #fde68a !important;
+        }
+
+        .flash.danger,
+        .danger {
+            background-color: #fef2f2 !important;
+            color: #7f1d1d !important;
+            border: 1px solid #fecaca !important;
+        }
+
+        .flash.info,
+        .info {
+            background-color: #eff6ff !important;
+            color: #1e40af !important;
+            border: 1px solid #bfdbfe !important;
+        }
+
+        .flash.message,
+        .flash.email,
+        .flash.ig_manual,
+        .flash.ig_link {
+            background-color: #fffbeb !important;
+            color: #92400e !important;
+            border: 1px solid #fde68a !important;
+        }
+
+        /* Dark mode flash overrides (must be !important — el rule global `div{color:inherit}` força color body) */
+        html[data-theme="dark"] .flash.success,
+        html[data-theme="dark"] .success {
+            background-color: #064e3b !important;
+            color: #a7f3d0 !important;
+            border-color: #065f46 !important;
+        }
+        html[data-theme="dark"] .flash.error,
+        html[data-theme="dark"] .error,
+        html[data-theme="dark"] .flash.danger,
+        html[data-theme="dark"] .danger {
+            background-color: #7f1d1d !important;
+            color: #fecaca !important;
+            border-color: #991b1b !important;
+        }
+        html[data-theme="dark"] .flash.warning,
+        html[data-theme="dark"] .warning,
+        html[data-theme="dark"] .flash.message,
+        html[data-theme="dark"] .flash.email,
+        html[data-theme="dark"] .flash.ig_manual,
+        html[data-theme="dark"] .flash.ig_link {
+            background-color: #78350f !important;
+            color: #fde68a !important;
+            border-color: #92400e !important;
+        }
+        html[data-theme="dark"] .flash.info,
+        html[data-theme="dark"] .info {
+            background-color: #1e3a8a !important;
+            color: #bfdbfe !important;
+            border-color: #1e40af !important;
+        }
+        /* Flash links visibles dins box (sobretot ig_manual amb <a>) */
+        html[data-theme="dark"] .flash a {
+            color: inherit !important;
+            text-decoration: underline;
+        }
+
+        /* Tables & Forms */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #fafafa;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 22px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+            margin-bottom: 24px;
+            border: 1.5px solid #cbd5e1;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 16px 48px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--text);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--input-border) !important;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="password"]:hover,
+        input[type="tel"]:hover,
+        input[type="date"]:hover,
+        input[type="number"]:hover,
+        textarea:hover,
+        select:hover {
+            border-color: #94a3b8;
+            background: #fff;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        }

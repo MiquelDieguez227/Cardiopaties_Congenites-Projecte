@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AMCTE - Associació Mima el Cor{% endblock %}</title>
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    {# Open Graph / SEO meta tags — preview a WhatsApp, Twitter, Facebook... #}
+    {% block og_tags %}
+    <meta property="og:title" content="AMCTE - Associació Mima el Cor">
+    <meta property="og:description" content="Associació de cardiopaties congènites de les Terres de l'Ebre. Notícies, novetats i activitats.">
+    <meta property="og:image" content="{{ url_for('static', filename='img/logo_amcte.jpg', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AMCTE">
+    <meta property="og:locale" content="ca_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endblock %}
+    <!-- Google Fonts: Outfit for titles, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_styles %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    <header>
+        <div class="container navbar">
+            <a href="{{ url_for('public.index') }}" class="logo-box">
+                <img src="{{ url_for('static', filename='img/logo_amcte.png') }}" alt="AMCTE Logo" class="logo-img logo-light">
+                <img src="{{ url_for('static', filename='img/logo_amcte_dark.png') }}" alt="AMCTE Logo" class="logo-img logo-dark">
+            </a>
+            <nav>
+                <a href="{{ url_for('public.llistar_noticies') }}">Notícies</a>
+                <a href="{{ url_for('public.donacio') }}" style="color: #b45309; font-weight:700;">Donar ❤️</a>
+                <a href="{{ url_for('public.fes_te_soci') }}" class="highlight">Fes-te Soci</a>
+                <a href="{{ url_for('public.contacte') }}">Contacte</a>
+                {% if session.get('user_id') %}
+                <a href="{{ url_for('admin.dashboard') }}">Panell Admin</a>
+                <a href="{{ url_for('admin.logout') }}" style="color: var(--text-muted); font-weight: 400;">Sortir</a>
+                {% endif %}
+                <button type="button" id="theme-toggle" class="theme-toggle" title="Canviar tema clar/fosc" aria-label="Canviar tema">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container {% block main_class %}{% endblock %}" {% block main_style %}{% endblock %}>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        {% if category == 'ig_link' %}
+        <div class="flash warning" data-auto-dismiss="6000">📸 {{ message }}<button type="button" class="flash-close" aria-label="Tancar">×</button></div>
+        {% elif category == 'ig_manual' %}
+        <div class="flash warning" data-auto-dismiss="0">📸 {{ message | safe }}<button type="button" class="flash-close" aria-label="Tancar">×</button></div>
+        {% else %}
+        <div class="flash {{ category }}" data-auto-dismiss="5000">
+            {% if category == 'success' %}✅{% else %}⚠️{% endif %}
+            {{ message }}
+            <button type="button" class="flash-close" aria-label="Tancar">×</button>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h4>❤️ Associació Mima el Cor</h4>
+                    <p>Terres de l'Ebre</p>
+                </div>
+
+                <div class="footer-newsletter-box">
+                    <h4>Donat d'alta a la newsletter per mantenir-te informat 📬</h4>
+                    <form action="{{ url_for('newsletter.subscribe') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="email" name="email" placeholder="El teu email..." required>
+                        <button type="submit">Subscriure'm</button>
+                    </form>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:14px; align-items:flex-end;">
+                    <a href="https://www.instagram.com/mimarelcor_te/" target="_blank"
+                       style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#f09433,#dc2743,#bc1888); color:white; padding:10px 18px; border-radius:24px; font-size:0.88rem; font-weight:700; text-decoration:none; box-shadow:0 4px 14px rgba(220,39,67,.35); transition:transform .2s,box-shadow .2s;"
+                       onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(220,39,67,.5)'"
+                       onmouseout="this.style.transform='';this.style.boxShadow='0 4px 14px rgba(220,39,67,.35)'">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        Segueix-nos a @mimarelcor_te
+                    </a>
+                    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end;">
+                        <a href="{{ url_for('public.donacio') }}" class="footer-links" style="color:#8899aa; text-decoration:none; font-size:0.83rem;">Donar ❤️</a>
+                        <a href="{{ url_for('public.fes_te_soci') }}" class="footer-links" style="color:#8899aa; text-decoration:none; font-size:0.83rem;">Fes-te Soci</a>
+                        <a href="{{ url_for('public.llistar_noticies') }}" class="footer-links" style="color:#8899aa; text-decoration:none; font-size:0.83rem;">Notícies</a>
+                        <a href="{{ url_for('public.fes_te_soci') }}#baixa" style="color:#ef9a9a; text-decoration:none; font-size:0.83rem;">Baixa de soci</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Associació Mima el Cor - Terres de l'Ebre</p>
+                <div class="footer-links">
+                    <a href="{{ url_for('public.politica_privacitat') }}">Privacitat</a>
+                    <a href="{{ url_for('public.politica_cookies') }}">Cookies</a>
+                    <a href="{{ url_for('public.contacte') }}">Contacte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    {% block extra_scripts %}{% endblock %}
+
+    <script>
+        (function() {
+            var html = document.documentElement;
+            var btn = document.getElementById('theme-toggle');
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) {}
+            var initial = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            html.setAttribute('data-theme', initial);
+            if (btn) {
+                btn.textContent = initial === 'dark' ? '☀️' : '🌙';
+                btn.addEventListener('click', function() {
+                    var current = html.getAttribute('data-theme');
+                    var next = current === 'dark' ? 'light' : 'dark';
+                    html.setAttribute('data-theme', next);
+                    btn.textContent = next === 'dark' ? '☀️' : '🌙';
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        // Flash messages: click X to dismiss + auto-dismiss timer
+        (function() {
+            function dismiss(el) {
+                if (!el || el.classList.contains('flash-dismissing')) return;
+                el.classList.add('flash-dismissing');
+                setTimeout(function() { el.remove(); }, 450);
+            }
+            document.querySelectorAll('.flash').forEach(function(f) {
+                var btn = f.querySelector('.flash-close');
+                if (btn) btn.addEventListener('click', function() { dismiss(f); });
+                var ms = parseInt(f.getAttribute('data-auto-dismiss') || '0', 10);
+                if (ms > 0) setTimeout(function() { dismiss(f); }, ms);
+            });
+        })();
+    </script>
+
+    <!-- Cookie consent banner (RGPD) -->
+    <style>
+        #cookie-banner {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 9999;
+            background: #ffffff;
+            color: #1a1a1a;
+            border-top: 2px solid var(--primary, #d32f2f);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            font-family: inherit;
+        }
+        #cookie-banner h3 { margin: 0 0 6px; font-size: 1.05rem; color: inherit; }
+        #cookie-banner p { margin: 0; font-size: 0.9rem; color: #555; line-height: 1.5; }
+        #cookie-banner a { color: var(--primary, #d32f2f); font-weight: 600; }
+        #cookie-banner .ck-row { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+        #cookie-banner .ck-text { flex: 1; min-width: 280px; }
+        #cookie-banner .ck-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        #ck-essential { padding: 10px 16px; border: 1.5px solid #cbd5e1; background: transparent; color: inherit; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        #ck-accept { padding: 10px 18px; border: none; background: var(--primary, #d32f2f); color: white; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        html[data-theme="dark"] #cookie-banner { background: #1e293b; color: #f1f5f9; border-top-color: var(--primary, #d32f2f); box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5); }
+        html[data-theme="dark"] #cookie-banner p { color: #94a3b8; }
+        html[data-theme="dark"] #ck-essential { border-color: #475569; color: #f1f5f9; }
+        html[data-theme="dark"] #ck-essential:hover { background: #334155; }
+    </style>
+    <div id="cookie-banner">
+        <div class="ck-row">
+            <div class="ck-text">
+                <h3>🍪 Utilitzem cookies</h3>
+                <p>Aquesta web usa cookies tècniques imprescindibles per al seu funcionament (sessió, CSRF).
+                    Les cookies analítiques són opcionals i ens ajuden a millorar.
+                    <a href="{{ url_for('public.politica_cookies') }}">Més informació</a>
+                </p>
+            </div>
+            <div class="ck-actions">
+                <button id="ck-essential" type="button">Només essencials</button>
+                <button id="ck-accept" type="button">Acceptar totes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var KEY = 'cookie_consent_v1';
+            var banner = document.getElementById('cookie-banner');
+            var saved = null;
+            try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+            if (!saved) { banner.style.display = 'block'; }
+
+            function save(analytics) {
+                var data = { essential: true, analytics: analytics, ts: Date.now() };
+                localStorage.setItem(KEY, JSON.stringify(data));
+                banner.style.display = 'none';
+                if (analytics) {
+                    // hook per analytics (placeholder)
+                    window.dispatchEvent(new CustomEvent('consent-analytics-granted'));
+                }
+            }
+
+            document.getElementById('ck-accept').addEventListener('click', function () { save(true); });
+            document.getElementById('ck-essential').addEventListener('click', function () { save(false); });
+        })();
+    </script>
+</body>
+
+</html>

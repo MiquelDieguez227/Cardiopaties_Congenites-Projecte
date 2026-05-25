@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Política de Privacitat · AMCTE{% endblock %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Política de Privacitat</h1>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Última actualització: 12/05/2026</p>
+
+    <h2>Responsable del tractament</h2>
+    <p><strong>Associació Mima el Cor — Terres de l'Ebre (AMCTE)</strong><br>
+        Email: <a href="mailto:info@amcte.cat" style="color: var(--primary);">info@amcte.cat</a></p>
+
+    <h2>Dades que recollim</h2>
+    <ul>
+        <li><strong>Socis</strong>: NIF, nom, cognoms, email, telèfon, data naixement, adreça, IBAN (si domiciliació)</li>
+        <li><strong>Donants</strong>: nom, email, import donació</li>
+        <li><strong>Subscriptors newsletter</strong>: email</li>
+        <li><strong>Contacte</strong>: nom, email, missatge</li>
+        <li><strong>Anònimes</strong>: visites a notícies/posts (taula <code>visita_log</code>, sense IP)</li>
+    </ul>
+
+    <h2>Finalitat</h2>
+    <ul>
+        <li>Gestió de socis i cobrament de la quota anual</li>
+        <li>Enviament del newsletter quan publiquem notícies</li>
+        <li>Resposta a consultes via formulari de contacte</li>
+        <li>Estadístiques internes de visites (agregades, anònimes)</li>
+    </ul>
+
+    <h2>Base legal</h2>
+    <ul>
+        <li><strong>Consentiment</strong> (newsletter, formulari de contacte, alta de soci)</li>
+        <li><strong>Execució de contracte</strong> (relació associativa amb socis)</li>
+        <li><strong>Interès legítim</strong> (estadístiques anònimes per millorar la web)</li>
+    </ul>
+
+    <h2>Conservació</h2>
+    <ul>
+        <li><strong>Socis</strong>: durant la relació + 6 anys per obligacions fiscals/comptables</li>
+        <li><strong>Donacions</strong>: 6 anys (obligacions fiscals)</li>
+        <li><strong>Subscriptors</strong>: fins que se'n donin de baixa</li>
+        <li><strong>Contacte</strong>: fins resoldre la consulta + 1 any</li>
+    </ul>
+
+    <h2>Drets ARCO+</h2>
+    <p>Tens dret a:</p>
+    <ul>
+        <li><strong>Accés</strong> — consultar les dades que tenim sobre tu</li>
+        <li><strong>Rectificació</strong> — corregir dades incorrectes</li>
+        <li><strong>Supressió</strong> — esborrar les dades ("dret a l'oblit")</li>
+        <li><strong>Oposició</strong> — oposar-te al tractament</li>
+        <li><strong>Portabilitat</strong> — rebre les dades en format reutilitzable</li>
+        <li><strong>Limitació</strong> — restringir el tractament</li>
+    </ul>
+    <p>Per exercir-los, escriu a <a href="mailto:info@amcte.cat" style="color: var(--primary);">info@amcte.cat</a>
+        adjuntant còpia del DNI.</p>
+
+    <p style="margin-top: 24px;">També pots presentar una reclamació davant l'<strong>Agència Espanyola de Protecció
+            de Dades (AEPD)</strong>: <a href="https://www.aepd.es" target="_blank" rel="noopener"
+            style="color: var(--primary);">www.aepd.es</a></p>
+
+    <h2>Compartició amb tercers</h2>
+    <p>Les dades <strong>no es venen ni cedeixen</strong> a tercers. Únicament es comparteixen amb:</p>
+    <ul>
+        <li><strong>Gmail SMTP</strong> (Google) — enviament de correus transaccionals</li>
+        <li><strong>Meta / Instagram</strong> — només per sincronitzar publicacions (no dades de socis)</li>
+        <li><strong>Entitats bancàries</strong> — per processar quotes domiciliades</li>
+        <li><strong>Administració Pública</strong> — quan ho exigeix la llei</li>
+    </ul>
+
+    <h2>Seguretat</h2>
+    <p>Apliquem mesures tècniques i organitzatives raonables: HTTPS, hashing scrypt per contrasenyes,
+        protecció CSRF, rate limiting al login, headers de seguretat (X-Frame-Options, X-Content-Type-Options),
+        backups xifrats.</p>
+
+    <h2>Cookies</h2>
+    <p>Vegeu la <a href="{{ url_for('public.politica_cookies') }}" style="color: var(--primary); font-weight: 600;">
+            Política de Cookies</a>.</p>
+
+    <p style="margin-top: 32px; color: var(--text-muted); font-size: 0.9rem;">
+        Aquesta política pot actualitzar-se. T'informarem dels canvis significatius via newsletter o avís a la web.
+    </p>
+</div>
+{% endblock %}

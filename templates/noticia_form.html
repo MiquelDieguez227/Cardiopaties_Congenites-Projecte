@@ -1,0 +1,308 @@
+{% extends 'base.html' %}
+{% block title %}{% if noticia %}Editar Notícia{% else %}Nova Notícia{% endif %} · Admin{% endblock %}
+{% block body_class %}admin-layout{% endblock %}
+{% block main_class %}admin-layout-main{% endblock %}
+
+{% block extra_styles %}
+<link rel="preconnect" href="https://cdn.quilljs.com" crossorigin>
+<link rel="preload" href="https://cdn.quilljs.com/1.3.7/quill.min.js" as="script">
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<style>
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display:block; font-weight:600; margin-bottom:6px; font-size:0.9rem; color:#333; }
+    .form-input {
+        width:100%; padding:12px 14px; box-sizing:border-box;
+        border:2px solid #e2e8f0; border-radius:10px; font-size:0.95rem;
+        font-family:inherit; transition:all 0.2s; background:#f8fafc;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .form-input:focus { outline:none; border-color:#d32f2f; background:white; box-shadow:0 0 0 4px rgba(211,47,47,0.1); }
+
+    /* Editor */
+    #editor-container { border:2px solid #e2e8f0; border-top:none; border-radius:0 0 10px 10px; background:#f8fafc; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+    .ql-toolbar.ql-snow {
+        border:2px solid #e2e8f0; border-radius:10px 10px 0 0;
+        background:linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+        padding:12px 14px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;
+    }
+    .ql-toolbar.ql-snow .ql-formats { margin-right:6px; }
+    .ql-container.ql-snow { border:none; }
+    .ql-editor { min-height:320px; font-size:1rem; font-family:inherit; line-height:1.75; padding:18px 20px; }
+    .ql-editor.ql-blank::before { color:#bbb; font-style:normal; }
+
+    /* Botons toolbar */
+    .ql-toolbar button, .ql-toolbar .ql-picker {
+        border-radius:6px !important; transition:all 0.15s;
+    }
+    .ql-toolbar button:hover, .ql-toolbar .ql-picker:hover {
+        background:#e2e8f0 !important; color:#d32f2f !important;
+    }
+    .ql-toolbar button.ql-active, .ql-toolbar .ql-picker-label.ql-active {
+        background:#fef2f2 !important; color:#d32f2f !important;
+    }
+    .ql-toolbar button svg, .ql-toolbar .ql-picker svg { color:inherit; }
+    .ql-snow .ql-stroke { stroke:#475569; }
+    .ql-snow .ql-fill { fill:#475569; }
+    .ql-toolbar button:hover .ql-stroke, .ql-toolbar button.ql-active .ql-stroke { stroke:#d32f2f; }
+    .ql-toolbar button:hover .ql-fill, .ql-toolbar button.ql-active .ql-fill { fill:#d32f2f; }
+
+    /* Tooltip natiu del navegador */
+    .ql-toolbar [title] { position:relative; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+    <a href="{{ url_for('admin.dashboard') }}" style="color:#aaa;text-decoration:none;font-size:0.85rem;">
+        ← Tornar al panell
+    </a>
+    <span style="color:#ddd;">|</span>
+    <h1 style="margin:0;font-size:1.5rem;">
+        {% if noticia %}✏️ Editar Notícia{% else %}＋ Nova Notícia{% endif %}
+    </h1>
+</div>
+
+<div style="background:white;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,0.08);padding:32px 36px;">
+
+    {% if noticia and instagram_link and instagram_link.permalink %}
+    <div style="background:#ffedd5; padding:18px; border-radius:12px; border:2px dashed #fdba74; margin-bottom:24px; box-shadow:0 4px 12px rgba(253, 186, 116, 0.15);">
+        <p style="margin:0; font-weight:600; color:#92400e; font-size:0.9rem;">
+            ⚠️ Els canvis que facis aquí <strong>solament afecten a la pagina web</strong>. El post original a Instagram
+            no es modificara automaticament, s'haurà de fer manualment!!!
+            <a href="{{ instagram_link.permalink }}" target="_blank" rel="noopener"
+               style="color:#be123c;font-weight:700;text-decoration:underline;margin-left:6px;">post instagram ↗</a>
+        </p>
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" id="noticia-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="titol">Títol *</label>
+            <input type="text" id="titol" name="titol" class="form-input" required
+                value="{{ noticia.titol if noticia else '' }}" placeholder="Títol de la notícia...">
+        </div>
+
+        <div class="form-group">
+            <label>Contingut *</label>
+            <div id="editor-container"></div>
+            <input type="hidden" id="contingut" name="contingut">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="form-group">
+                <label for="imatge_file">Pujar imatge des del teu ordinador</label>
+                <input type="file" id="imatge_file" name="imatge_file" accept="image/*" class="form-input" style="padding:7px;">
+                <small style="color:#aaa;font-size:0.78rem;margin-top:4px;display:block;">JPG, PNG, GIF... (màx recomanat: 2MB)</small>
+            </div>
+            <div class="form-group">
+                <label for="imatge_url">O URL d'imatge externa</label>
+                <input type="text" id="imatge_url" name="imatge_url" class="form-input"
+                    value="{{ noticia.imatge_url if noticia else '' }}" placeholder="https://exemple.com/foto.jpg">
+                <small style="color:#aaa;font-size:0.78rem;margin-top:4px;display:block;">Si puges un fitxer, té prioritat sobre la URL</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="enllac_extern">Enllaç extern (opcional)</label>
+            <input type="text" id="enllac_extern" name="enllac_extern" class="form-input"
+                value="{{ noticia.enllac_extern or '' }}"
+                placeholder="https://... (si la notícia prové d'una font externa)">
+        </div>
+
+        <div class="form-group">
+            <label>Categories <small style="color:#94a3b8; font-weight:400;">(opcional, en pots triar més d'una)</small></label>
+            {% set noticia_cat_ids = (noticia.categories | map(attribute='id') | list) if noticia else [] %}
+            <div id="cat-chips" style="display:flex; flex-wrap:wrap; gap:10px; padding:16px; background:#f1f5f9; border:2px solid #e2e8f0; border-radius:12px; align-items:center; box-shadow:inset 0 2px 4px rgba(0,0,0,0.02);">
+                {% for c in all_categories %}
+                <label class="cat-chip" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:white; border:1px solid #cbd5e1; border-radius:20px; cursor:pointer; font-size:0.88rem; font-weight:500;">
+                    <input type="checkbox" name="categories" value="{{ c.id }}"
+                           {% if c.id in noticia_cat_ids %}checked{% endif %}
+                           style="accent-color:#d32f2f;">
+                    {{ c.nom }}
+                </label>
+                {% endfor %}
+                <button type="button" id="btn-nova-cat"
+                        style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:white;border:1px dashed #d32f2f;color:#d32f2f;border-radius:20px;cursor:pointer;font-size:0.88rem;font-weight:600;">
+                    ＋ Nova categoria
+                </button>
+            </div>
+            <div id="nova-cat-box"
+                 style="display:none; margin-top:12px; padding:16px; background:#fff1f2; border:2px dashed #fca5a5; border-radius:12px; box-shadow:0 4px 12px rgba(252, 165, 165, 0.15);">
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="nova-cat-nom" placeholder="Nom de la nova categoria..." maxlength="50"
+                           class="form-input" style="flex:1; margin:0;">
+                    <button type="button" id="nova-cat-guardar" class="btn" style="padding:9px 18px;">Crear</button>
+                    <button type="button" id="nova-cat-cancellar" class="btn btn-secondary" style="padding:9px 14px;">×</button>
+                </div>
+                <small id="nova-cat-error" style="color:#dc2626; font-size:0.8rem; display:none; margin-top:6px;"></small>
+            </div>
+        </div>
+
+        {% if not noticia %}
+        <div class="form-group" style="background:#ffe4e6;padding:18px;border-radius:12px;border:2px dashed #fb7185;margin-bottom:20px;box-shadow:0 4px 12px rgba(251, 113, 133, 0.15);">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;font-weight:600;color:#be123c;">
+                <input type="checkbox" name="publicar_instagram" style="width:18px;height:18px;accent-color:#e11d48;">
+                <i class="fab fa-instagram" style="font-size:1.2rem;"></i> Publicar aquesta notícia al mur d'Instagram automàticament
+            </label>
+            <small style="color:#9f1239;margin-left:28px;display:block;margin-top:5px;">⚠️ Requereix adjuntar una imatge a dalt. El contingut redactat aquí serà la descripció de la foto a Instagram.</small>
+        </div>
+        {% endif %}
+
+        <div style="display:flex;gap:10px;margin-top:10px;padding-top:20px;border-top:1px solid #f0f0f0;">
+            <button type="submit" class="btn" style="padding:11px 28px;font-size:1rem;">
+                {% if noticia %}💾 Guardar Canvis{% else %}🚀 Publicar Notícia{% endif %}
+            </button>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary" style="padding:11px 22px;font-size:1rem;">
+                Cancel·lar
+            </a>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<script>
+    var quill = new Quill('#editor-container', {
+        theme: 'snow',
+        placeholder: 'Escriu el contingut de la notícia...',
+        modules: {
+            toolbar: [
+                [{ 'header': [1, 2, 3, false] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                [{ 'align': [] }],
+                ['link'],
+                ['clean']
+            ]
+        }
+    });
+
+    // Tooltips en català
+    var tooltips = {
+        'ql-bold':        'Negreta (Ctrl+B)',
+        'ql-italic':      'Cursiva (Ctrl+I)',
+        'ql-underline':   'Subratllat (Ctrl+U)',
+        'ql-strike':      'Ratllat',
+        'ql-color':       'Color del text',
+        'ql-background':  'Color de fons',
+        'ql-list[value="ordered"]':  'Llista numerada',
+        'ql-list[value="bullet"]':   'Llista de punts',
+        'ql-align':       'Alineació',
+        'ql-link':        'Inserir enllaç',
+        'ql-clean':       'Netejar format',
+        'ql-header':      'Mida del títol',
+    };
+    document.querySelectorAll('.ql-toolbar button, .ql-toolbar .ql-picker').forEach(function(el) {
+        var cls = Array.from(el.classList).find(function(c) { return c.startsWith('ql-'); });
+        var val = el.value ? '[value="' + el.value + '"]' : '';
+        var key = cls + val;
+        if (tooltips[key]) el.title = tooltips[key];
+        else if (tooltips[cls]) el.title = tooltips[cls];
+    });
+
+    var contingutExistent = {{ (noticia.contingut if noticia else '') | tojson }};
+    if (contingutExistent) {
+        if (contingutExistent.trim().startsWith('<')) {
+            quill.root.innerHTML = contingutExistent;
+        } else {
+            quill.setText(contingutExistent);
+        }
+    }
+
+    // Crear nova categoria inline
+    (function() {
+        var btn = document.getElementById('btn-nova-cat');
+        var box = document.getElementById('nova-cat-box');
+        var input = document.getElementById('nova-cat-nom');
+        var saveBtn = document.getElementById('nova-cat-guardar');
+        var cancelBtn = document.getElementById('nova-cat-cancellar');
+        var errEl = document.getElementById('nova-cat-error');
+        var chipsContainer = document.getElementById('cat-chips');
+
+        function showErr(msg) { errEl.textContent = msg; errEl.style.display = 'block'; }
+        function clearErr() { errEl.textContent = ''; errEl.style.display = 'none'; }
+        function openBox() { box.style.display = 'block'; input.value = ''; clearErr(); input.focus(); }
+        function closeBox() { box.style.display = 'none'; clearErr(); }
+
+        btn.addEventListener('click', openBox);
+        cancelBtn.addEventListener('click', closeBox);
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') { e.preventDefault(); saveBtn.click(); }
+            if (e.key === 'Escape') { closeBox(); }
+        });
+
+        saveBtn.addEventListener('click', function() {
+            var nom = input.value.trim();
+            if (!nom) { showErr('Posa un nom.'); return; }
+
+            // Si ja existeix al DOM (mateix nom, ignorant majúscules) — marcar i tancar
+            var existents = chipsContainer.querySelectorAll('label.cat-chip');
+            for (var i = 0; i < existents.length; i++) {
+                var lblText = existents[i].textContent.trim().toLowerCase();
+                if (lblText === nom.toLowerCase()) {
+                    existents[i].querySelector('input').checked = true;
+                    closeBox();
+                    return;
+                }
+            }
+
+            var fd = new FormData();
+            fd.append('nom', nom);
+            fd.append('csrf_token', '{{ csrf_token() }}');
+            saveBtn.disabled = true;
+            fetch('{{ url_for("admin.crear_categoria_ajax") }}', {
+                method: 'POST',
+                body: fd,
+                credentials: 'same-origin',
+            }).then(function(r) { return r.json().then(function(j) { return {ok: r.ok, body: j}; }); })
+              .then(function(res) {
+                  saveBtn.disabled = false;
+                  if (!res.ok) { showErr(res.body.error || 'Error'); return; }
+                  // Afegeix chip nou checked
+                  var label = document.createElement('label');
+                  label.className = 'cat-chip';
+                  label.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:white;border:1px solid #cbd5e1;border-radius:20px;cursor:pointer;font-size:0.88rem;font-weight:500;';
+                  var cb = document.createElement('input');
+                  cb.type = 'checkbox';
+                  cb.name = 'categories';
+                  cb.value = res.body.id;
+                  cb.checked = true;
+                  cb.style.accentColor = '#d32f2f';
+                  label.appendChild(cb);
+                  label.appendChild(document.createTextNode(' ' + res.body.nom));
+                  chipsContainer.insertBefore(label, btn);
+                  closeBox();
+              })
+              .catch(function(err) { saveBtn.disabled = false; showErr('Error de xarxa.'); });
+        });
+    })();
+
+    var isDirty = false;
+    var initialContent = quill.root.innerHTML;
+    quill.on('text-change', function() {
+        if (quill.root.innerHTML !== initialContent) isDirty = true;
+    });
+    document.querySelectorAll('#noticia-form input, #noticia-form textarea').forEach(function(el) {
+        el.addEventListener('change', function() { isDirty = true; });
+        if (el.type === 'text') el.addEventListener('input', function() { isDirty = true; });
+    });
+    window.addEventListener('beforeunload', function(e) {
+        if (!isDirty) return;
+        e.preventDefault();
+        e.returnValue = '';
+    });
+
+    document.getElementById('noticia-form').addEventListener('submit', function(e) {
+        var html = quill.root.innerHTML;
+        if (html === '<p><br></p>' || html.trim() === '') {
+            e.preventDefault();
+            alert('El contingut no pot estar buit.');
+            return;
+        }
+        isDirty = false;
+        document.getElementById('contingut').value = html;
+    });
+</script>
+{% endblock %}

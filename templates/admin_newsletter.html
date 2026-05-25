@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Newsletter - Subscriptors{% endblock %}
+
+{% block content %}
+<h1>Subscriptors al Newsletter</h1>
+<p>Total de subscriptors: <strong>{{ subscripcions|length }}</strong></p>
+
+{% if subscripcions %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Email</th>
+            <th>Data subscripció</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in subscripcions %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.data.strftime('%d/%m/%Y %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="color: #777;">Encara no hi ha subscriptors.</p>
+{% endif %}
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Tornar al Dashboard</a>
+</div>
+{% endblock %}

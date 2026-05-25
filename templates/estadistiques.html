@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% block title %}Estadístiques · AMCTE{% endblock %}
+{% block body_class %}admin-layout{% endblock %}
+{% block main_class %}admin-layout-main{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .stats-wrap { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    .stat-card {
+        background: white; border-radius: 16px; padding: 24px;
+        box-shadow: var(--card-shadow); border: 1px solid #f1f5f9;
+        transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-num { font-size: 2.2rem; font-weight: 800; line-height: 1; font-family: 'Outfit', sans-serif; margin-bottom: 6px; }
+    .stat-label { color: var(--text-muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .section-card {
+        background: white; border-radius: 16px; padding: 28px;
+        box-shadow: var(--card-shadow); border: 1px solid #f1f5f9; margin-bottom: 24px;
+    }
+    .section-title { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bar-label { font-size: 0.82rem; font-weight: 600; color: #475569; width: 110px; flex-shrink: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { flex: 1; background: #f1f5f9; border-radius: 99px; height: 10px; }
+    .bar-fill { height: 10px; border-radius: 99px; transition: width 0.6s ease; }
+    .bar-value { font-size: 0.82rem; font-weight: 700; color: #64748b; width: 40px; text-align: right; flex-shrink: 0; }
+
+    .badge { display: inline-flex; align-items: center; border-radius: 8px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; }
+    .badge-green { background: #f0fdf4; color: #166534; }
+    .badge-red   { background: #fef2f2; color: #991b1b; }
+    .badge-blue  { background: #eff6ff; color: #1e40af; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .empty-note { color: #94a3b8; font-size: 0.9rem; text-align: center; padding: 30px 0; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--admin-accent-soft, #fef2f2); color: var(--primary); border-radius: 8px;
+           padding: 5px 12px; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .tag-count { background: var(--primary); color: white; border-radius: 6px; padding: 1px 7px; font-size: 0.72rem; }
+</style>
+{% endblock %}
+
+{% macro bar_chart(rows, label_key, value_key, color, prefix='', suffix='') %}
+    {% if rows %}
+        {% set max_val = rows | map(attribute=value_key) | max %}
+        {% for row in rows %}
+        <div class="bar-row">
+            <span class="bar-label" title="{{ row[label_key] or 'N/A' }}">{{ row[label_key] or 'N/A' }}</span>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:{{ ((row[value_key] / max_val) * 100) | round | int }}%; background:{{ color }};"></div>
+            </div>
+            <span class="bar-value">{{ prefix }}{{ row[value_key] | round(2) if row[value_key] is not integer else row[value_key] }}{{ suffix }}</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty-note">Sense dades disponibles.</p>
+    {% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="stats-wrap">
+
+    <!-- Header -->
+    <div style="background: linear-gradient(135deg, #212121 0%, #d32f2f 100%);
+                color:white; border-radius:20px; padding:30px 40px; margin-bottom:30px;
+                display:flex; align-items:center; justify-content:space-between;
+                box-shadow:0 10px 30px rgba(211,47,47,0.2);">
+        <div>
+            <p style="margin:0 0 6px; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,0.7);">
+                Panell de Gestió · AMCTE
+            </p>
+            <h1 style="margin:0; font-size:2rem; font-weight:800; font-family:'Outfit';">Estadístiques i Anàlisi</h1>
+            <p style="margin:8px 0 0; font-size:0.85rem; color:rgba(255,255,255,0.7);">
+                Dades agregades amb SQLAlchemy
+            </p>
+        </div>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn"
+           style="background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3); padding:12px 24px; border-radius:12px;">
+            ← Tornar al Panell
+        </a>
+    </div>
+
+    <!-- ═══════════ VISITES (30 dies) ═══════════ -->
+    <h2 style="font-size:1.3rem; font-weight:800; color:var(--text); margin:0 0 18px; display:flex; align-items:center; gap:10px;">
+        👁 Visites · darrers 30 dies
+    </h2>
+    <div class="section-card" style="margin-bottom:30px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+                <p style="margin:0; font-size:0.85rem; color:#64748b;">Total visites en els últims 30 dies</p>
+                <p style="margin:4px 0 0; font-size:1.8rem; font-weight:800; color:#d32f2f;">{{ visites_chart.total_30d }}</p>
+            </div>
+            <div style="display:flex; gap:10px; font-size:0.78rem;">
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:12px; height:12px; background:#d32f2f; border-radius:3px;"></span> Notícies</span>
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:12px; height:12px; background:#E1306C; border-radius:3px;"></span> Instagram</span>
+            </div>
+        </div>
+        <canvas id="visites-chart" height="80"></canvas>
+    </div>
+
+    <!-- ═══════════ NOTICIES ═══════════ -->
+    <h2 style="font-size:1.3rem; font-weight:800; color:var(--text); margin:0 0 18px; display:flex; align-items:center; gap:10px;">
+        📰 Notícies
+    </h2>
+
+    <!-- KPIs noticies -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:24px;">
+        <div class="stat-card" style="border-bottom:4px solid #d32f2f;">
+            <div class="stat-label">Total</div>
+            <div class="stat-num" style="color:#d32f2f;">{{ noticies_stats.total }}</div>
+        </div>
+        {% for o in noticies_stats.per_origen %}
+        <div class="stat-card" style="border-bottom:4px solid {{ '#d32f2f' if o._id == 'web' else '#e1306c' }};">
+            <div class="stat-label">{{ '📰 Portal' if o._id == 'web' else '📸 Instagram' }}</div>
+            <div class="stat-num" style="color:{{ '#d32f2f' if o._id == 'web' else '#e1306c' }};">{{ o.total }}</div>
+        </div>
+        {% endfor %}
+        <div class="stat-card" style="border-bottom:4px solid #6366f1;">
+            <div class="stat-label">Categories usades</div>
+            <div class="stat-num" style="color:#6366f1;">{{ noticies_stats.per_categoria | length }}</div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <!-- Per mes -->
+        <div class="section-card">
+            <p class="section-title">📅 Publicacions per mes</p>
+            {{ bar_chart(noticies_stats.per_mes, '_id', 'total', '#d32f2f') }}
+        </div>
+
+        <!-- Per categoria -->
+        <div class="section-card">
+            <p class="section-title">🏷️ Top categories</p>
+            {% if noticies_stats.per_categoria %}
+            <div class="tag-list">
+                {% for cat in noticies_stats.per_categoria %}
+                <span class="tag">{{ cat._id }}<span class="tag-count">{{ cat.total }}</span></span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-note">Cap notícia té categories assignades.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ═══════════ SOCIS ═══════════ -->
+    <h2 style="font-size:1.3rem; font-weight:800; color:var(--text); margin:24px 0 18px; display:flex; align-items:center; gap:10px;">
+        👥 Socis
+    </h2>
+
+    <!-- KPIs socis -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:24px;">
+        <div class="stat-card" style="border-bottom:4px solid #10b981;">
+            <div class="stat-label">Actius</div>
+            <div class="stat-num" style="color:#059669;">{{ socis_stats.actius }}</div>
+        </div>
+        <div class="stat-card" style="border-bottom:4px solid #ef4444;">
+            <div class="stat-label">Baixes</div>
+            <div class="stat-num" style="color:#dc2626;">{{ socis_stats.baixes }}</div>
+        </div>
+        <div class="stat-card" style="border-bottom:4px solid #f59e0b;">
+            <div class="stat-label">Quota anual (€)</div>
+            <div class="stat-num" style="color:#d97706;">{{ socis_stats.quota_anual }}€</div>
+        </div>
+        <div class="stat-card" style="border-bottom:4px solid #3b82f6;">
+            <div class="stat-label">Total historial</div>
+            <div class="stat-num" style="color:#2563eb;">{{ socis_stats.total }}</div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <!-- Per província -->
+        <div class="section-card">
+            <p class="section-title">📍 Socis per província</p>
+            {{ bar_chart(socis_stats.per_provincia, '_id', 'total', '#10b981') }}
+        </div>
+
+        <!-- Per mètode pagament -->
+        <div class="section-card">
+            <p class="section-title">💳 Mètode de pagament</p>
+            {{ bar_chart(socis_stats.per_pagament, '_id', 'total', '#3b82f6') }}
+        </div>
+    </div>
+
+    <!-- Evolució altes -->
+    <div class="section-card">
+        <p class="section-title">📈 Evolució d'altes per mes</p>
+        {{ bar_chart(socis_stats.evolucio, '_id', 'nous', '#6366f1') }}
+    </div>
+
+    <!-- ═══════════ DONACIONS ═══════════ -->
+    <h2 style="font-size:1.3rem; font-weight:800; color:var(--text); margin:24px 0 18px; display:flex; align-items:center; gap:10px;">
+        💰 Donacions
+    </h2>
+
+    <!-- KPIs donacions -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:24px;">
+        <div class="stat-card" style="border-bottom:4px solid #f59e0b;">
+            <div class="stat-label">Total recaptat (€)</div>
+            <div class="stat-num" style="color:#d97706;">{{ donacions_stats.total_import }}€</div>
+        </div>
+        <div class="stat-card" style="border-bottom:4px solid #10b981;">
+            <div class="stat-label">Nombre</div>
+            <div class="stat-num" style="color:#059669;">{{ donacions_stats.count }}</div>
+        </div>
+        <div class="stat-card" style="border-bottom:4px solid #6366f1;">
+            <div class="stat-label">Import mitjà (€)</div>
+            <div class="stat-num" style="color:#6366f1;">{{ donacions_stats.avg }}€</div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <!-- Per mes -->
+        <div class="section-card">
+            <p class="section-title">📅 Import recaptat per mes</p>
+            {{ bar_chart(donacions_stats.per_mes, '_id', 'total', '#f59e0b', suffix='€') }}
+        </div>
+
+        <!-- Per mètode -->
+        <div class="section-card">
+            <p class="section-title">💳 Per mètode de pagament</p>
+            {{ bar_chart(donacions_stats.per_metode, '_id', 'total', '#10b981', suffix='€') }}
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function() {
+    var ctx = document.getElementById('visites-chart');
+    if (!ctx) return;
+    var labels = {{ visites_chart.labels | tojson }};
+    var dataNot = {{ visites_chart.noticies | tojson }};
+    var dataIg = {{ visites_chart.instagram | tojson }};
+    var shortLabels = labels.map(function(d) {
+        var p = d.split('-'); return p[2] + '/' + p[1];
+    });
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: shortLabels,
+            datasets: [
+                {
+                    label: 'Notícies',
+                    data: dataNot,
+                    borderColor: '#d32f2f',
+                    backgroundColor: 'rgba(211,47,47,0.15)',
+                    fill: true, tension: 0.3, borderWidth: 2, pointRadius: 2,
+                },
+                {
+                    label: 'Instagram',
+                    data: dataIg,
+                    borderColor: '#E1306C',
+                    backgroundColor: 'rgba(225,48,108,0.12)',
+                    fill: true, tension: 0.3, borderWidth: 2, pointRadius: 2,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+        },
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,884 @@
+{% extends 'base.html' %}
+{% block title %}Panell d'Administració · AMCTE{% endblock %}
+
+{% block body_class %}admin-layout{% endblock %}
+{% block main_class %}admin-layout-main{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* Estilos admin premium */
+
+    :root {
+        --admin-bg: #f8fafc;
+        --admin-accent: var(--primary);
+        --admin-accent-soft: rgba(211, 47, 47, 0.08);
+    }
+
+    .admin-wrap {
+        animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Sidebar nav buttons */
+    .snav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px 20px;
+        border: none;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #475569;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: inherit;
+        font-weight: 500;
+        border-left: 4px solid transparent;
+        border-radius: 0 8px 8px 0;
+        margin-right: 10px;
+    }
+
+    .snav:hover {
+        background: #f1f5f9;
+        color: var(--text);
+    }
+
+    .active-snav {
+        color: var(--primary);
+        font-weight: 700;
+        background: var(--admin-accent-soft);
+        border-left-color: var(--primary);
+    }
+
+    /* Section header */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    /* Stats */
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: var(--card-shadow);
+        text-align: left;
+        flex: 1;
+        min-width: 180px;
+        border: 1px solid #f1f5f9;
+        transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .stat-num {
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1;
+        font-family: 'Outfit', sans-serif;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* Rows */
+    .noticia-row {
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        padding: 18px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+    }
+
+    .noticia-row:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        border-color: #f1f5f9;
+        transform: translateX(4px);
+    }
+
+    .act-btn {
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+    }
+
+    .act-view {
+        background: #f8fafc;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+    }
+
+    .act-edit {
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #dbeafe;
+    }
+
+    .act-del {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fee2e2;
+    }
+
+    .act-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.95);
+    }
+
+    /* Badges */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .badge-green {
+        background: #f0fdf4;
+        color: #166534;
+    }
+
+    .badge-blue {
+        background: #eff6ff;
+        color: #1e40af;
+    }
+
+    .badge-red {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    /* Tables */
+    .modern-table {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        border: 1px solid #f1f5f9;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+
+    <!-- ═══ Banner Header ═══ -->
+    <div style="background: linear-gradient(135deg, #212121 0%, #d32f2f 100%);
+            color:white; border-radius: 20px; padding: 35px 40px; margin-bottom: 30px;
+            display:flex; align-items:center; justify-content:space-between;
+            box-shadow: 0 10px 30px rgba(211, 47, 47, 0.2);">
+        <div>
+            <p
+                style="margin:0 0 8px; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color: rgba(255,255,255,0.7);">
+                Panell de Gestió · AMCTE
+            </p>
+            <h1 style="margin:0; font-size:2.2rem; font-weight:800; font-family:'Outfit';">Hola, {{
+                session.get('username') }}!</h1>
+            <div style="display:flex; gap:15px; margin-top:12px; opacity:0.9; font-size:0.9rem;">
+                <span>📰 <strong>{{ noticies|length }}</strong> Notícies</span>
+                <span>📧 <strong>{{ subscripcions|length }}</strong> Subscriptors</span>
+                <span>👥 <strong>{{ socis | selectattr('data_baixa','none') | list | length }}</strong> Socis</span>
+            </div>
+        </div>
+        <div style="display:flex; gap:12px;">
+            <a href="{{ url_for('admin.instagram_sync') }}" class="btn"
+                style="background:#E1306C; color:white; padding:12px 24px; border-radius:12px; display:inline-flex; align-items:center; gap:8px;">
+                ↻ Sincronitzar Instagram
+            </a>
+            <a href="{{ url_for('admin.nova_noticia') }}" class="btn"
+                style="background:white; color:var(--primary); padding:12px 24px; border-radius:12px;">
+                ＋ Nova notícia
+            </a>
+            <a href="{{ url_for('admin.logout') }}"
+                style="background:rgba(255,255,255,0.1); color:white; padding:12px 24px; border-radius:12px; text-decoration:none; font-weight:600; border:1px solid rgba(255,255,255,0.2); transition: background 0.2s;">
+                Sortir
+            </a>
+        </div>
+    </div>
+
+    <!-- ═══ Layout ═══ -->
+    <div style="display:grid; grid-template-columns: 240px 1fr; gap:30px; align-items:start;">
+
+        <!-- Sidebar -->
+        <div
+            style="background:white; border-radius:16px; box-shadow:var(--card-shadow); padding:20px 0; border:1px solid #f1f5f9; position:sticky; top:100px;">
+            <p
+                style="padding:0 24px; margin-bottom:15px; font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em;">
+                Principal
+            </p>
+            <nav style="display:flex; flex-direction:column; gap:4px;">
+                <button onclick="showSection('noticies')" id="nav-noticies" class="snav active-snav">
+                    <span>📰 Contingut</span>
+                    <span class="badge badge-red" style="margin-left:auto;">{{ all_content|length }}</span>
+                </button>
+                <button onclick="showSection('subscriptors')" id="nav-subscriptors" class="snav">
+                    <span>📧 Newsletter</span>
+                    <span class="badge badge-blue" style="margin-left:auto;">{{ subscripcions|length }}</span>
+                </button>
+                <button onclick="showSection('socis')" id="nav-socis" class="snav">
+                    <span>👥 Socis</span>
+                    <span class="badge badge-green" style="margin-left:auto;">{{ socis | selectattr('data_baixa','none')
+                        | list | length }}</span>
+                </button>
+                <button onclick="window.location.href='{{ url_for('admin.estadistiques') }}'" class="snav">
+                    <span>📊 Estadístiques</span>
+                </button>
+                <button onclick="showSection('exports')" id="nav-exports" class="snav">
+                    <span>⬇️ Exportar CSV</span>
+                </button>
+                <button onclick="showSection('admins')" id="nav-admins" class="snav">
+                    <span>👤 Administradors</span>
+                    <span class="badge badge-red" style="margin-left:auto;">{{ admins|length }}</span>
+                </button>
+            </nav>
+            <div style="padding:20px 24px 0; margin-top:20px; border-top:1px solid #f1f5f9;">
+                <a href="{{ url_for('public.index') }}" target="_blank"
+                    style="font-size:0.85rem; color:#64748b; text-decoration:none; display:flex; align-items:center; gap:8px;">
+                    👁 Veure web pública
+                </a>
+            </div>
+        </div>
+
+        <!-- CONTINGUT UNIFICAT -->
+        <div id="section-noticies" class="admin-section">
+            <div class="section-header">
+                <h2>Gestió de Contingut</h2>
+            </div>
+
+            <!-- Filtre + Cerca -->
+            <div style="display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap; align-items:center;">
+                <!-- Barra de cerca -->
+                <div style="flex:1; min-width:200px; position:relative;">
+                    <input type="text" id="search-content" placeholder="🔍 Cerca per títol o contingut..."
+                        oninput="filterContent()"
+                        style="width:100%; padding:10px 16px; border:1px solid #e2e8f0; border-radius:10px; font-size:0.9rem; outline:none; background:#f8fafc;">
+                </div>
+                <!-- Filtres d'origen -->
+                <div style="display:flex; gap:6px;">
+                    <button onclick="setFilter('all')" id="filter-all"
+                        style="padding:8px 14px; border-radius:8px; border:2px solid var(--primary); background:var(--primary); color:white; font-size:0.8rem; font-weight:700; cursor:pointer;">Tots</button>
+                    <button onclick="setFilter('web')" id="filter-web"
+                        style="padding:8px 14px; border-radius:8px; border:2px solid #e2e8f0; background:white; color:#64748b; font-size:0.8rem; font-weight:700; cursor:pointer;">📰
+                        Portal</button>
+                    <button onclick="setFilter('instagram')" id="filter-instagram"
+                        style="padding:8px 14px; border-radius:8px; border:2px solid #e2e8f0; background:white; color:#64748b; font-size:0.8rem; font-weight:700; cursor:pointer;">📸
+                        Instagram</button>
+                </div>
+            </div>
+
+            <!-- Llista de contingut -->
+            {% if all_content %}
+            <div id="content-list" style="display:flex; flex-direction:column; gap:10px;">
+                {% for item in all_content %}
+                <div class="noticia-row content-item" data-origen="{{ item.origen }}"
+                    data-titol="{{ item.titol | lower }}">
+
+                    <!-- Miniatura -->
+                    {% if item.imatge_url %}
+                    <img src="{{ item.imatge_url }}" alt="{{ item.titol or 'Publicació' }}" loading="lazy"
+                        style="width:52px; height:52px; object-fit:cover; border-radius:8px; flex-shrink:0;">
+                    {% else %}
+                    <div
+                        style="width:52px; height:52px; border-radius:8px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.4rem;">
+                        {% if item.origen == 'instagram' %}📸{% else %}📰{% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Info -->
+                    <div style="min-width:0; flex:1;">
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:3px;">
+                            {% if item.origen == 'instagram' %}
+                            <span
+                                style="display:inline-flex; align-items:center; gap:3px; background:linear-gradient(135deg,#f09433,#bc1888); color:white; padding:2px 8px; border-radius:8px; font-size:0.68rem; font-weight:800; flex-shrink:0;">
+                                📸 INSTAGRAM
+                            </span>
+                            {% else %}
+                            <span
+                                style="display:inline-flex; align-items:center; gap:3px; background:var(--primary); color:white; padding:2px 8px; border-radius:8px; font-size:0.68rem; font-weight:800; flex-shrink:0;">
+                                📰 PORTAL
+                            </span>
+                            {% endif %}
+                            <span
+                                style="font-weight:700; font-size:0.95rem; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{
+                                item.titol }}</span>
+                        </div>
+                        <div style="color:#94a3b8; font-size:0.78rem;">{{ item.data_str }}</div>
+                    </div>
+
+                    <!-- Accions -->
+                    <div style="display:flex; gap:6px; flex-shrink:0;">
+                        {% if item.origen == 'instagram' %}
+                        <a href="{{ url_for('public.veure_post_instagram', ig_id=item.ig_id) }}" target="_blank"
+                            class="act-btn act-view">Veure</a>
+                        <a href="{{ url_for('admin.editar_post_instagram', ig_media_id=item.ig_id) }}"
+                            class="act-btn act-edit">Editar</a>
+                        <button type="button" class="act-btn act-del"
+                            onclick="obrirModalEsborrarInstagram('{{ item.ig_id }}', '{{ item.titol|replace("'", "\\'") }}', '{{ item.ig_permalink|default("") }}')">Esborrar</button>
+                        {% else %}
+                        <a href="{{ url_for('public.veure_noticia', id=item.noticia_id) }}" target="_blank"
+                            class="act-btn act-view">Veure</a>
+                        <a href="{{ url_for('admin.editar_noticia', id=item.noticia_id) }}"
+                            class="act-btn act-edit">Editar</a>
+                        <button type="button" class="act-btn act-del"
+                            onclick="obrirModalEsborrarNoticia({{ item.noticia_id }}, '{{ item.titol|replace("'", "\\'") }}', {{ 'true' if item.ig_id else 'false' }}, '{{ item.ig_permalink|default("") }}')">Esborrar</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div id="no-results" style="display:none; text-align:center; padding:40px; color:#94a3b8;">
+                <p>Cap resultat coincideix amb la cerca.</p>
+            </div>
+            {% else %}
+            <div class="card" style="text-align:center; padding:80px; color:#94a3b8;">
+                <div style="font-size:4rem; margin-bottom:20px;">💭</div>
+                <p style="font-size:1.1rem; margin-bottom:25px;">Cap contingut publicat.</p>
+                <a href="{{ url_for('admin.nova_noticia') }}" class="btn">Crear notícia</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- SUBSCRIPTORS -->
+        <div id="section-subscriptors" class="admin-section" style="display:none;">
+            <div class="section-header">
+                <h2>Subscriptors Newsletter</h2>
+                <span class="badge badge-blue">{{ subscripcions|length }} subscriptors</span>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="searchSubsInput" placeholder="🔍 Cercar per correu electrònic..." oninput="filtrarSubs()"
+                    style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+            </div>
+
+            {% if subscripcions %}
+            <div class="modern-table">
+                <table id="subsTableDash">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Alta al portal</th>
+                            <th style="text-align:right;">Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in subscripcions %}
+                        <tr>
+                            <td style="font-weight:700; color:var(--text);">{{ s.email }}</td>
+                            <td style="color:#94a3b8; font-size:0.85rem;">{{ s.data.strftime('%d/%m/%Y · %H:%M') }}</td>
+                            <td style="text-align:right;">
+                                <button type="button"
+                                    onclick="confirmarBaixaSub('{{ s.token }}', '{{ s.email|e }}')"
+                                    class="act-del"
+                                    style="background:#fef2f2; color:#991b1b; border:1px solid #fecaca; padding:6px 12px; border-radius:6px; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                                    🗑 Baixa
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p id="subsEmptyFilter" style="display:none; text-align:center; padding:40px; color:#94a3b8;">
+                Cap subscriptor coincideix amb la cerca.
+            </p>
+            {% else %}
+            <div class="card" style="text-align:center; padding:60px; color:#94a3b8;">
+                <p>No hi ha subscriptors actius.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Modal confirmar baixa subscriptor -->
+        <div id="modal-baixa-sub"
+            style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+            <div style="background:white; padding:30px; border-radius:14px; max-width:420px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+                <h3 style="margin:0 0 12px; color:var(--text);">Donar de baixa subscriptor</h3>
+                <p style="color:#64748b; margin-bottom:20px;">
+                    Vols donar de baixa <strong id="subBaixaEmail" style="color:var(--text);"></strong> del newsletter?
+                </p>
+                <form id="formBaixaSub" method="post" action="" style="display:flex; gap:10px; justify-content:flex-end;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="button" onclick="document.getElementById('modal-baixa-sub').style.display='none'"
+                        style="padding:10px 18px; background:#f3f4f6; color:#374151; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
+                        Cancel·lar
+                    </button>
+                    <button type="submit"
+                        style="padding:10px 18px; background:#dc2626; color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
+                        Sí, donar de baixa
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SOCIS -->
+        <div id="section-socis" class="admin-section" style="display:none;">
+            {% set n_actius = socis | selectattr('data_baixa','none') | list | length %}
+            <div class="section-header">
+                <h2>Gestió de Socis</h2>
+            </div>
+
+            <!-- Stats Grid -->
+            <div
+                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:20px; margin-bottom:30px;">
+                <div class="stat-card" style="border-bottom: 4px solid #10b981;">
+                    <div class="stat-label">Actius</div>
+                    <div class="stat-num" style="color:#059669;">{{ n_actius }}</div>
+                </div>
+                <div class="stat-card" style="border-bottom: 4px solid #ef4444;">
+                    <div class="stat-label">Baixes</div>
+                    <div class="stat-num" style="color:#dc2626;">{{ socis|length - n_actius }}</div>
+                </div>
+                <div class="stat-card" style="border-bottom: 4px solid #f59e0b;">
+                    <div class="stat-label">Recaptació (aprox)</div>
+                    <div class="stat-num" style="color:#d97706;">{{ (socis | selectattr('data_baixa','none') | list |
+                        map(attribute='quota_anual') | sum) | round(2) }}€</div>
+                </div>
+                <div class="stat-card" style="border-bottom: 4px solid #3b82f6;">
+                    <div class="stat-label">Historial</div>
+                    <div class="stat-num" style="color:#2563eb;">{{ socis|length }}</div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="searchSociInput" placeholder="Cercar per nom o NIF..." oninput="filtrarSocis()"
+                    style="width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem; box-sizing: border-box;">
+            </div>
+
+            {% if socis %}
+            <div class="modern-table">
+                <table id="socisTableDash">
+                    <thead>
+                        <tr>
+                            <th>Sòci/a</th>
+                            <th>NIF/NIE</th>
+                            <th>Quota</th>
+                            <th>Mètode</th>
+                            <th>Alta</th>
+                            <th>Estat</th>
+                            <th>Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in socis %}
+                        <tr {% if s.data_baixa %}style="opacity:0.45;" {% endif %}>
+                            <td>
+                                <div style="font-weight:700;">{{ s.nom }} {{ s.primer_cognom or '' }} {{ s.segon_cognom
+                                    or '' }}</div>
+                                <div style="font-size:0.75rem; color:#94a3b8;">{{ s.email }}</div>
+                            </td>
+                            <td style="font-family:monospace; color:#64748b;">{{ s.nif }}</td>
+                            <td style="font-weight:600; color: var(--primary);">{{ s.quota_anual }}€</td>
+                            <td
+                                style="font-size:1.2rem; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                {% if s.tipus_pagament == 'targeta' %}💳
+                                {% elif s.tipus_pagament == 'bizum' %}📱
+                                {% elif s.tipus_pagament == 'paypal' %}🅿️
+                                {% elif s.tipus_pagament == 'domiciliacio' %}🏦
+                                {% elif s.tipus_pagament == 'transferencia' %}🧧
+                                {% else %}🧧{% endif %}
+                                <span style="font-size:0.75rem; color:#64748b; margin-top: 2px;">{{ s.tipus_pagament |
+                                    capitalize }}</span>
+                            </td>
+                            <td style="color:#94a3b8; font-size:0.85rem;">{{ s.data_alta }}</td>
+                            <td>
+                                {% if s.data_baixa %}
+                                <span class="badge badge-red">Baixa {{ s.data_baixa }}</span>
+                                {% else %}
+                                <span class="badge badge-green">✅ Actiu</span>
+                                {% endif %}
+                            </td>
+                            <td style="white-space:nowrap;">
+                                {% if not s.data_baixa %}
+                                <button onclick="confirmarBaixa('{{ s.id }}','{{ s.nom }}')"
+                                    style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1.5px solid #fbbf24;background:#fffbeb;color:#b45309;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-right:4px;"
+                                    title="Donar de baixa">
+                                    ⏸ Baixa
+                                </button>
+                                {% else %}
+                                <a href="{{ url_for('admin.admin_soci_alta', id=s.id) }}"
+                                    onclick="return confirm('Vols tornar a donar d\'alta a {{ s.nom }}?')"
+                                    style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46;border-radius:8px;font-size:0.8rem;font-weight:700;text-decoration:none;transition:all 0.2s;margin-right:4px;"
+                                    title="Tornar a donar d'alta">
+                                    ▶ Alta
+                                </a>
+                                {% endif %}
+                                <button onclick="confirmarEsborrar('{{ s.id }}','{{ s.nom }}')"
+                                    style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1.5px solid #fca5a5;background:#fef2f2;color:#dc2626;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.2s;"
+                                    title="Esborrar de la base de dades">
+                                    🗑
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="card" style="text-align:center; padding:60px; color:#94a3b8;">
+                <div style="font-size:3rem; margin-bottom:15px;">👥</div>
+                <p>Encara no hi ha socis registrats.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- EXPORT CSV -->
+        <div id="section-exports" class="admin-section" style="display:none;">
+            <div class="section-header">
+                <h2>⬇️ Exportar dades a CSV</h2>
+            </div>
+            <div class="card" style="padding:32px;">
+                <p style="color:#64748b; margin-bottom:24px;">
+                    Descarrega les dades en format CSV (compatible amb Excel, LibreOffice, Google Sheets).
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+                    <a href="{{ url_for('admin.export_socis_csv') }}"
+                       style="display:flex; flex-direction:column; gap:6px; padding:20px; background:#f0fdf4; border:1px solid #86efac; border-radius:12px; text-decoration:none; color:#166534;">
+                        <span style="font-size:1.6rem;">👥</span>
+                        <strong>Socis</strong>
+                        <small style="color:#15803d;">Llistat complet inclou alta/baixa</small>
+                    </a>
+                    <a href="{{ url_for('admin.export_donacions_csv') }}"
+                       style="display:flex; flex-direction:column; gap:6px; padding:20px; background:#fefce8; border:1px solid #fde047; border-radius:12px; text-decoration:none; color:#854d0e;">
+                        <span style="font-size:1.6rem;">💝</span>
+                        <strong>Donacions</strong>
+                        <small style="color:#a16207;">Tots els ingressos rebuts</small>
+                    </a>
+                    <a href="{{ url_for('admin.export_visites_csv') }}"
+                       style="display:flex; flex-direction:column; gap:6px; padding:20px; background:#eff6ff; border:1px solid #93c5fd; border-radius:12px; text-decoration:none; color:#1e40af;">
+                        <span style="font-size:1.6rem;">👁</span>
+                        <strong>Visites</strong>
+                        <small style="color:#1d4ed8;">Comptador per notícia/post IG</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMINISTRADORS -->
+        <div id="section-admins" class="admin-section" style="display:none;">
+            <div class="section-header">
+                <h2>Administradors</h2>
+                <a href="{{ url_for('admin.nou_admin') }}" class="btn" style="font-size:0.85rem;">+ Nou Admin</a>
+            </div>
+
+            <div class="modern-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuari</th>
+                            <th>Correu</th>
+                            <th>Rol</th>
+                            <th>Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in admins %}
+                        <tr>
+                            <td style="font-weight:700;">
+                                {{ a.username }}
+                                {% if a.id == session.get('user_id') %}
+                                <span class="badge badge-blue" style="margin-left:6px;">Tu</span>
+                                {% endif %}
+                            </td>
+                            <td style="color:#64748b;">{{ a.email }}</td>
+                            <td><span class="badge badge-red">{{ a.role }}</span></td>
+                            <td>
+                                {% if a.id != session.get('user_id') %}
+                                <button type="button" class="act-btn act-del"
+                                    onclick="confirmarEsborrarAdmin({{ a.id }}, '{{ a.username|replace("'", "\\'") }}')">
+                                    Esborrar
+                                </button>
+                                {% else %}
+                                <span style="font-size:0.8rem;color:#94a3b8;">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal confirmació baixa -->
+<div id="modal-baixa"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:420px; padding:40px; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:15px;">⚠️</div>
+        <h3 style="margin:0 0 10px; font-size:1.4rem;">Confirmar Baixa</h3>
+        <p id="modal-text" style="color:#64748b; margin-bottom:30px; line-height:1.5;"></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <a id="modal-link" href="#" class="btn" style="background:#dc2626;">Sí, confirmar</a>
+            <button onclick="document.getElementById('modal-baixa').style.display='none'"
+                class="btn btn-secondary">Cancel·lar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal esborrar post Instagram -->
+<div id="modal-esborrar-instagram"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:440px; padding:40px; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:15px;">📸</div>
+        <h3 style="margin:0 0 10px; font-size:1.4rem; color:#dc2626;">Esborrar Post d'Instagram</h3>
+        <p id="modal-instagram-text" style="color:#64748b; margin-bottom:20px; line-height:1.5;"></p>
+        <div id="modal-instagram-ig-wrap"
+            style="display:none; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:14px 16px; margin-bottom:20px; text-align:left;">
+            <span style="font-size:0.85rem; color:#92400e;">📸 Post a Instagram: </span>
+            <a id="modal-instagram-ig-link" href="#" target="_blank"
+                style="font-size:0.85rem; color:#E1306C; font-weight:600;">Obre el post</a>
+            <div style="font-size:0.78rem; color:#b45309; margin-top:4px;">Si el vols esborrar d'Instagram, s'ha de fer
+                manualment (··· → Eliminar).</div>
+        </div>
+        <form id="modal-instagram-form" method="POST" action="">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <button type="submit" class="btn" style="background:#dc2626;">Esborrar definitivament</button>
+                <button type="button" onclick="document.getElementById('modal-esborrar-instagram').style.display='none'"
+                    class="btn btn-secondary">Cancel·lar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal esborrar notícia -->
+<div id="modal-esborrar-noticia"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:440px; padding:40px; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:15px;">🗑️</div>
+        <h3 style="margin:0 0 10px; font-size:1.4rem; color:#dc2626;">Esborrar Notícia</h3>
+        <p id="modal-noticia-text" style="color:#64748b; margin-bottom:20px; line-height:1.5;"></p>
+        <form id="modal-noticia-form" method="POST" action="">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div id="modal-noticia-ig-wrap"
+                style="display:none; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:14px 16px; margin-bottom:20px; text-align:left;">
+                <span style="font-size:0.85rem; color:#92400e;">📸 Aquest post també és a Instagram: </span>
+                <a id="modal-noticia-ig-link" href="#" target="_blank"
+                    style="font-size:0.85rem; color:#E1306C; font-weight:600;">Obre el post</a>
+                <div style="font-size:0.78rem; color:#b45309; margin-top:4px;">Si el vols esborrar d'Instagram, s'ha de
+                    fer
+                    manualment (··· → Eliminar).</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <button type="submit" class="btn" style="background:#dc2626;">Esborrar definitivament</button>
+                <button type="button" onclick="document.getElementById('modal-esborrar-noticia').style.display='none'"
+                    class="btn btn-secondary">Cancel·lar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal esborrar admin -->
+<div id="modal-esborrar-admin"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:420px; padding:40px; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:15px;">👤</div>
+        <h3 style="margin:0 0 10px; font-size:1.4rem; color:#dc2626;">Esborrar Administrador</h3>
+        <p id="modal-admin-text" style="color:#64748b; margin-bottom:30px; line-height:1.5;"></p>
+        <form id="modal-admin-form" method="POST" action="">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <button type="submit" class="btn" style="background:#dc2626;">Esborrar</button>
+                <button type="button" onclick="document.getElementById('modal-esborrar-admin').style.display='none'"
+                    class="btn btn-secondary">Cancel·lar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal confirmació esborrar -->
+<div id="modal-esborrar"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:420px; padding:40px; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:15px;">🗑️</div>
+        <h3 style="margin:0 0 10px; font-size:1.4rem; color:#dc2626;">Esborrar Soci</h3>
+        <p id="modal-esborrar-text" style="color:#64748b; margin-bottom:30px; line-height:1.5;"></p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <a id="modal-esborrar-link" href="#" class="btn" style="background:#dc2626;">Esborrar definitivament</a>
+            <button onclick="document.getElementById('modal-esborrar').style.display='none'"
+                class="btn btn-secondary">Cancel·lar</button>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+    function showSection(name) {
+        document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+        document.querySelectorAll('.snav').forEach(b => b.classList.remove('active-snav'));
+        document.getElementById('section-' + name).style.display = 'block';
+        document.getElementById('nav-' + name).classList.add('active-snav');
+        window.location.hash = name;
+        sessionStorage.setItem('dashSection', name);
+    }
+
+    function obrirModalEsborrarInstagram(igId, titol, permalink) {
+        document.getElementById('modal-instagram-text').innerHTML =
+            `Estàs segur que vols esborrar <strong>"${titol || igId}"</strong>?<br><br><em>Aquesta acció no es pot desfer.</em>`;
+        document.getElementById('modal-instagram-form').action = '/admin/instagram/esborrar/' + igId;
+        if (permalink) {
+            document.getElementById('modal-instagram-ig-link').href = permalink;
+            document.getElementById('modal-instagram-ig-wrap').style.display = 'block';
+        } else {
+            document.getElementById('modal-instagram-ig-wrap').style.display = 'none';
+        }
+        document.getElementById('modal-esborrar-instagram').style.display = 'flex';
+    }
+
+    function obrirModalEsborrarNoticia(id, titol, teInstagram, permalink) {
+        document.getElementById('modal-noticia-text').innerHTML =
+            `Estàs segur que vols esborrar <strong>"${titol}"</strong>?<br><br><em>Aquesta acció no es pot desfer.</em>`;
+        document.getElementById('modal-noticia-form').action = '/admin/noticies/esborrar/' + id;
+        if (teInstagram) {
+            const igLink = document.getElementById('modal-noticia-ig-link');
+            igLink.href = permalink || '#';
+            igLink.textContent = permalink ? 'Obre el post' : '(enllaç no disponible)';
+            document.getElementById('modal-noticia-ig-wrap').style.display = 'block';
+        } else {
+            document.getElementById('modal-noticia-ig-wrap').style.display = 'none';
+        }
+        document.getElementById('modal-esborrar-noticia').style.display = 'flex';
+    }
+
+    function confirmarBaixa(id, nom) {
+        document.getElementById('modal-text').innerHTML = `Estàs segur que vols donar de baixa a <strong>${nom}</strong>? L'historial es conserva.`;
+        document.getElementById('modal-link').href = '/admin/socis/baixa/' + id;
+        document.getElementById('modal-baixa').style.display = 'flex';
+    }
+
+    function confirmarEsborrar(id, nom) {
+        document.getElementById('modal-esborrar-text').innerHTML = `Estàs segur que vols <strong>esborrar completament</strong> a <strong>${nom}</strong>?<br><br><em>Aquesta acció no es pot desfer.</em>`;
+        document.getElementById('modal-esborrar-link').href = '/admin/socis/esborrar/' + id;
+        document.getElementById('modal-esborrar').style.display = 'flex';
+    }
+
+    function filtrarSocis() {
+        const filter = document.getElementById('searchSociInput').value.toLowerCase();
+        const rows = document.querySelectorAll('#socisTableDash tbody tr');
+        rows.forEach(row => {
+            const nom = row.cells[0].textContent.toLowerCase();
+            const nif = row.cells[1].textContent.toLowerCase();
+            row.style.display = (nom.includes(filter) || nif.includes(filter)) ? '' : 'none';
+        });
+    }
+
+    function filtrarSubs() {
+        const filter = document.getElementById('searchSubsInput').value.toLowerCase();
+        const rows = document.querySelectorAll('#subsTableDash tbody tr');
+        let visibles = 0;
+        rows.forEach(row => {
+            const email = row.cells[0].textContent.toLowerCase();
+            const match = email.includes(filter);
+            row.style.display = match ? '' : 'none';
+            if (match) visibles++;
+        });
+        const empty = document.getElementById('subsEmptyFilter');
+        if (empty) empty.style.display = (visibles === 0 && rows.length > 0) ? 'block' : 'none';
+    }
+
+    function confirmarBaixaSub(token, email) {
+        document.getElementById('subBaixaEmail').textContent = email;
+        document.getElementById('formBaixaSub').action = '/admin/newsletter/baixa/' + token;
+        document.getElementById('modal-baixa-sub').style.display = 'flex';
+    }
+
+    // ── Filtre + Cerca de contingut unificat ──
+    let activeFilter = 'all';
+    function setFilter(filter) {
+        activeFilter = filter;
+        sessionStorage.setItem('dashFilter', filter);
+        ['all', 'web', 'instagram'].forEach(f => {
+            const btn = document.getElementById('filter-' + f);
+            if (!btn) return;
+            const on = f === filter;
+            btn.style.background = on ? 'var(--primary)' : 'white';
+            btn.style.color = on ? 'white' : '#64748b';
+            btn.style.borderColor = on ? 'var(--primary)' : '#e2e8f0';
+        });
+        filterContent();
+    }
+    function filterContent() {
+        const query = (document.getElementById('search-content')?.value || '').toLowerCase();
+        const items = document.querySelectorAll('.content-item');
+        let visible = 0;
+        items.forEach(item => {
+            const match = (activeFilter === 'all' || item.dataset.origen === activeFilter)
+                && (query === '' || item.dataset.titol.includes(query));
+            item.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        const noRes = document.getElementById('no-results');
+        if (noRes) noRes.style.display = visible === 0 ? '' : 'none';
+    }
+
+    function confirmarEsborrarAdmin(id, nom) {
+        document.getElementById('modal-admin-text').innerHTML =
+            `Estàs segur que vols esborrar l'administrador <strong>${nom}</strong>?<br><br><em>Aquesta acció no es pot desfer.</em>`;
+        document.getElementById('modal-admin-form').action = '/admin/usuaris/esborrar/' + id;
+        document.getElementById('modal-esborrar-admin').style.display = 'flex';
+    }
+
+    const hash = window.location.hash.replace('#', '');
+    const savedSection = sessionStorage.getItem('dashSection');
+    const savedFilter = sessionStorage.getItem('dashFilter');
+
+    if (['noticies', 'subscriptors', 'socis', 'admins'].includes(hash)) {
+        showSection(hash);
+    } else if (['noticies', 'subscriptors', 'socis', 'admins'].includes(savedSection)) {
+        showSection(savedSection);
+    }
+    if (['all', 'web', 'instagram'].includes(savedFilter)) {
+        setFilter(savedFilter);
+    }
+</script>
+{% endblock %}
